@@ -16633,6 +16633,11 @@
       "ClassName": "Astraeos_WP",
       "Description": "Astraeos",
       "Mod": "ArkPrime"
+    },
+    {
+      "ClassName": "Dragontopia_WP",
+      "Description": "Dragontopia",
+      "Mod": "ArkPrime"
     }
   ],
   "Branches": [],

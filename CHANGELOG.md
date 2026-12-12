@@ -9,6 +9,11 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+### Added
+
+- **Dragontopia** (`Dragontopia_WP`) in the map list. It ships with the server like the other official maps, so
+  it needs no mod ID. The server has to be updated to the Dragontopia build (game version 101) to run it.
+
 ## [1.2.2] - 2026-11-28
 
 ### Fixed
