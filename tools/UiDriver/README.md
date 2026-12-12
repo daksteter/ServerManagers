@@ -52,6 +52,13 @@ $d = 'tools\UiDriver\bin\Release\net11.0-windows\UiDriver.exe'
 `UiDriver help` lists the commands and the query syntax. The process ID from `launch` / `attach` is kept in
 `%TEMP%\uidriver.pid` for the later commands. Exit codes: 0 done, 1 error, 2 not found.
 
+The settings grids only create the rows on screen, so `find` can't see the rest. `Find-GridText.ps1` walks a
+grid's rows through UI Automation (scrolling the grid as it goes) and prints the ones whose text matches a pattern:
+
+```powershell
+tools\UiDriver\Find-GridText.ps1 -WindowTitle 'JVH Ark Ascended Server Manager' -GridId EngramsOverrideGrid -Pattern 'Saddle'
+```
+
 ## Limits
 
 - Controls inside a tab control's template, such as the main window's "+" (new profile) button, aren't in the

@@ -346,6 +346,17 @@ Decision: **plain CurseForge IDs** (no CurseForge API for now).
       better.
 - [x] **Test:** creature, engram, item, crate and spawner lists show ASA content with the new mod colours; the
       app starts without game-data errors.
+- [x] Dragontopia (game version 101, December 2026): `Dragontopia_WP` in the map list (official servers run it
+      with no mod IDs; the server ships `Content/Maps/Dragontopia/Dragontopia_WP.umap`) and `Dragontopia.gamedata`
+      built by the same rules from the updated server's pak indexes and the wiki (scripts in `tools\GameData`,
+      see its README). The dragons' code names come
+      from the wiki's egg and saddle blueprint paths (ClassicDragon Fire / Ice / Grass / Crystal = Pyraxus / Nanuqo
+      / Silvanor / Vitryon, DracoHydra = Khoron, DracoPorcupine = Zuffin, XWing = Xeranox, TitanDragon =
+      Drathorak). 35 creatures (no name tags yet: the wiki's Creature IDs page doesn't have them), 12 saddle
+      engrams (the only ones with wiki levels / points), 23 items, 13 spawners, 16 crates, 32 drop inventories;
+      the Gargantar / Lumina / Umbra / Drake Claw entries moved over from `Base`. Left out: mission and taming-helper
+      creature variants, and 227 items and 30 engrams the wiki doesn't list yet (potions and their recipes,
+      alchemy armour, resources, skins, airships, structures, mission items).
 - [x] Server Monitor's Map column showed `TheIslandWP`: a `Label` reads "_" as an access-key marker, and the
       converter (`MapNameValueConverter`) only knew translated names. It now uses `GameData.FriendlyMapNameForClass`
       like the profile's map box ("The Island"), and the profile, server and map cells are `TextBlock`s, so

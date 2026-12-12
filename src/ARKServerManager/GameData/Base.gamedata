@@ -1732,15 +1732,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "NameTag": "GasBagRhino",
-      "IsSpawnable": true,
-      "IsTameable": "True",
-      "IsBreedingable": "True",
-      "ClassName": "Gargantar_Character_BP_C",
-      "Description": "Gargantar",
-      "Mod": "ArkPrime"
-    },
-    {
       "NameTag": "",
       "IsSpawnable": false,
       "IsTameable": "False",
@@ -1828,15 +1819,6 @@
       "IsBreedingable": "False",
       "ClassName": "Boaratos_Character_BP_BOSS_C",
       "Description": "Kroaratos",
-      "Mod": "ArkPrime"
-    },
-    {
-      "NameTag": "Lumina",
-      "IsSpawnable": true,
-      "IsTameable": "True",
-      "IsBreedingable": "True",
-      "ClassName": "Lumina_Character_BP_C",
-      "Description": "Lumina",
       "Mod": "ArkPrime"
     },
     {
@@ -2053,15 +2035,6 @@
       "IsBreedingable": "False",
       "ClassName": "Ghost_Therizino_Character_BP_C",
       "Description": "Therizinosaur Ghost",
-      "Mod": "ArkPrime"
-    },
-    {
-      "NameTag": "Umbra",
-      "IsSpawnable": true,
-      "IsTameable": "True",
-      "IsBreedingable": "True",
-      "ClassName": "Umbra_Character_BP_C",
-      "Description": "Umbra",
       "Mod": "ArkPrime"
     },
     {
@@ -5344,14 +5317,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "Level": 56,
-      "Points": 25,
-      "IsTekGram": false,
-      "ClassName": "EngramEntry_DrakeClaw_C",
-      "Description": "Drake Claw",
-      "Mod": "ArkPrime"
-    },
-    {
       "Level": 100,
       "Points": 100,
       "IsTekGram": false,
@@ -5400,14 +5365,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "Level": 65,
-      "Points": 18,
-      "IsTekGram": false,
-      "ClassName": "EngramEntry_Saddle_Lumina_C",
-      "Description": "Lumina Saddle",
-      "Mod": "ArkPrime"
-    },
-    {
       "Level": 60,
       "Points": 0,
       "IsTekGram": false,
@@ -5453,22 +5410,6 @@
       "IsTekGram": false,
       "ClassName": "EngramEntry_Saddle_GrandTortugar_C",
       "Description": "Saddle - Grand Tortugar",
-      "Mod": "ArkPrime"
-    },
-    {
-      "Level": 52,
-      "Points": 16,
-      "IsTekGram": false,
-      "ClassName": "EngramEntry_Dragontopia_Saddle_Gargantar_C",
-      "Description": "Saddle - Gargantar",
-      "Mod": "ArkPrime"
-    },
-    {
-      "Level": 65,
-      "Points": 18,
-      "IsTekGram": false,
-      "ClassName": "EngramEntry_Dragontopia_Saddle_Umbra_C",
-      "Description": "Saddle - Umbra",
       "Mod": "ArkPrime"
     }
   ],
@@ -12558,13 +12499,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "Category": "Tools",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItem_WeaponDrakeClaw_C",
-      "Description": "Drake Claw",
-      "Mod": "ArkPrime"
-    },
-    {
       "Category": "Skins",
       "IsHarvestable": false,
       "ClassName": "PrimalItemCostume_GhostDrakeling_C",
@@ -12789,24 +12723,10 @@
       "Mod": "ArkPrime"
     },
     {
-      "Category": "Eggs",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Gargantar_C",
-      "Description": "Gargantar Egg",
-      "Mod": "ArkPrime"
-    },
-    {
       "Category": "Skins",
       "IsHarvestable": false,
       "ClassName": "PrimalItemCostume_GhostGargantar_C",
       "Description": "Gargantar Ghost Costume",
-      "Mod": "ArkPrime"
-    },
-    {
-      "Category": "Saddles",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItemArmor_GargantarSaddle_C",
-      "Description": "Gargantar Saddle",
       "Mod": "ArkPrime"
     },
     {
@@ -13101,13 +13021,6 @@
       "IsHarvestable": false,
       "ClassName": "PrimalItemSkin_Vday_Handcuffs_C",
       "Description": "Love Shackles Skin",
-      "Mod": "ArkPrime"
-    },
-    {
-      "Category": "Saddles",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItemArmor_LuminaSaddle_C",
-      "Description": "Lumina Saddle",
       "Mod": "ArkPrime"
     },
     {
@@ -13951,20 +13864,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "Category": "Eggs",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Umbra_C",
-      "Description": "Umbra Egg",
-      "Mod": "ArkPrime"
-    },
-    {
-      "Category": "Saddles",
-      "IsHarvestable": false,
-      "ClassName": "PrimalItemArmor_UmbraSaddle_C",
-      "Description": "Umbra Saddle",
-      "Mod": "ArkPrime"
-    },
-    {
       "Category": "Skins",
       "IsHarvestable": false,
       "ClassName": "PrimalItemSkin_TopHat_Summer_C",
@@ -14569,16 +14468,6 @@
       "Mod": "ArkPrime"
     },
     {
-      "ClassName": "DinoSpawnEntries_Draco_Lumina_C",
-      "Description": "Draco Lumina",
-      "Mod": "ArkPrime"
-    },
-    {
-      "ClassName": "DinoSpawnEntries_Draco_Umbra_C",
-      "Description": "Draco Umbra",
-      "Mod": "ArkPrime"
-    },
-    {
       "ClassName": "DinoSpawnEntriesDreadmare_C",
       "Description": "Dreadmare",
       "Mod": "ArkPrime"
@@ -14591,11 +14480,6 @@
     {
       "ClassName": "DinoSpawnEntriesEnigmasaur_C",
       "Description": "Enigmasaur",
-      "Mod": "ArkPrime"
-    },
-    {
-      "ClassName": "DinoSpawnEntries_Gargantar_C",
-      "Description": "Gargantar",
       "Mod": "ArkPrime"
     },
     {

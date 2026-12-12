@@ -1,0 +1,894 @@
+{
+  "Application": "ark",
+  "Version": "2.0.0",
+  "Created": "2026-12-11T00:00:00.0000000Z",
+  "Creatures": [
+    {
+      "NameTag": "GasBagRhino",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "Gargantar_Character_BP_C",
+      "Description": "Gargantar",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "Lumina",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "Lumina_Character_BP_C",
+      "Description": "Lumina",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "Umbra",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "Umbra_Character_BP_C",
+      "Description": "Umbra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "ClassicDragon_Fire_Character_BP_C",
+      "Description": "Pyraxus",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "ClassicDragon_Ice_Character_BP_C",
+      "Description": "Nanuqo",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "ClassicDragon_Grass_Character_BP_C",
+      "Description": "Silvanor",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "ClassicDragon_Crystal_Character_BP_C",
+      "Description": "Vitryon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "DracoHydra_Character_BP_C",
+      "Description": "Khoron",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "DracoPorcupine_Character_BP_C",
+      "Description": "Zuffin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "Qilin_Character_BP_C",
+      "Description": "Qilin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "True",
+      "ClassName": "XWing_Character_BP_C",
+      "Description": "Xeranox",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "True",
+      "IsBreedingable": "False",
+      "ClassName": "TitanDragon_Character_BP_C",
+      "Description": "Drathorak",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "ClassicDragon_Fire_Alpha_Character_BP_C",
+      "Description": "Alpha Pyraxus",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "ClassicDragon_Ice_Alpha_Character_BP_C",
+      "Description": "Alpha Nanuqo",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "ClassicDragon_Grass_Alpha_Character_BP_C",
+      "Description": "Alpha Silvanor",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "ClassicDragon_Crystal_Alpha_Character_BP_C",
+      "Description": "Alpha Vitryon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_DracoHydra_Character_BP_C",
+      "Description": "Alpha Khoron",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_DracoPorcupine_Character_BP_C",
+      "Description": "Alpha Zuffin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Qilin_Character_BP_C",
+      "Description": "Alpha Qilin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Gargantar_Character_BP_C",
+      "Description": "Alpha Gargantar",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Lumina_Character_BP_C",
+      "Description": "Alpha Lumina",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Umbra_Character_BP_C",
+      "Description": "Alpha Umbra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Wyvern_Character_BP_Fire_C",
+      "Description": "Alpha Fire Wyvern",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Wyvern_Character_BP_Ice_C",
+      "Description": "Alpha Ice Wyvern",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Wyvern_Character_BP_Lightning_C",
+      "Description": "Alpha Lightning Wyvern",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "Alpha_Wyvern_Character_BP_Poison_C",
+      "Description": "Alpha Poison Wyvern",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": false,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "TitanDragonBoss_Character_BP_C",
+      "Description": "Drathorak Boss (base class)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": false,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "TitanDragonBoss_Character_BP_Gamma_C",
+      "Description": "Drathorak Boss (Gamma)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": false,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "TitanDragonBoss_Character_BP_Beta_C",
+      "Description": "Drathorak Boss (Beta)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": false,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "TitanDragonBoss_Character_BP_Alpha_C",
+      "Description": "Drathorak Boss (Alpha)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "StoneConstruct_Character_BP_Light_C",
+      "Description": "Stone Construct (Light)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "StoneConstruct_Character_BP_Light_Cannon_C",
+      "Description": "Stone Construct (Light, Cannon)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "StoneConstruct_Character_BP_Armored_C",
+      "Description": "Stone Construct (Armored)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "StoneConstruct_Character_BP_Armored_Flying_C",
+      "Description": "Stone Construct (Armored, Flying)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "NameTag": "",
+      "IsSpawnable": true,
+      "IsTameable": "False",
+      "IsBreedingable": "False",
+      "ClassName": "StoneConstruct_Character_BP_Armored_Flying_Aureliax_C",
+      "Description": "Stone Construct (Armored, Flying, Aureliax)",
+      "Mod": "Dragontopia"
+    }
+  ],
+  "Engrams": [
+    {
+      "Level": 56,
+      "Points": 25,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_DrakeClaw_C",
+      "Description": "Drake Claw",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 65,
+      "Points": 18,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Saddle_Lumina_C",
+      "Description": "Lumina Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_Gargantar_C",
+      "Description": "Gargantar Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 65,
+      "Points": 18,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_Umbra_C",
+      "Description": "Umbra Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_ClassicFire_C",
+      "Description": "Pyraxus Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_ClassicIce_C",
+      "Description": "Nanuqo Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_ClassicGrass_C",
+      "Description": "Silvanor Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_ClassicCrystal_C",
+      "Description": "Vitryon Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 68,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_Hydra_C",
+      "Description": "Khoron Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 52,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Saddle_Qilin_C",
+      "Description": "Qilin Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 58,
+      "Points": 16,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Saddle_XWing_C",
+      "Description": "Xeranox Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Level": 97,
+      "Points": 80,
+      "IsTekGram": false,
+      "ClassName": "EngramEntry_Dragontopia_Saddle_TitanDragon_Platform_C",
+      "Description": "Drathorak Platform Saddle",
+      "Mod": "Dragontopia"
+    }
+  ],
+  "Items": [
+    {
+      "Category": "Tools",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItem_WeaponDrakeClaw_C",
+      "Description": "Drake Claw",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Gargantar_C",
+      "Description": "Gargantar Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_GargantarSaddle_C",
+      "Description": "Gargantar Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_LuminaSaddle_C",
+      "Description": "Lumina Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Umbra_C",
+      "Description": "Umbra Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_UmbraSaddle_C",
+      "Description": "Umbra Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Classic_Fire_Fertilized_C",
+      "Description": "Pyraxus Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Classic_Ice_Fertilized_C",
+      "Description": "Nanuqo Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Classic_Grass_Fertilized_C",
+      "Description": "Silvanor Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Classic_Crystal_Fertilized_C",
+      "Description": "Vitryon Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Oblong_Hydra_Fertilized_C",
+      "Description": "Khoron Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Porcupine_Fertilized_C",
+      "Description": "Zuffin Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Qilin_C",
+      "Description": "Qilin Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Oblong_Xwing_Fertilized_C",
+      "Description": "Xeranox Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Eggs",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemConsumable_Egg_Draco_Fertilized_Lumina_C",
+      "Description": "Lumina Egg",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_ClassicDragon_FireSaddle_C",
+      "Description": "Pyraxus Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_ClassicDragon_IceSaddle_C",
+      "Description": "Nanuqo Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_ClassicDragon_GrassSaddle_C",
+      "Description": "Silvanor Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_ClassicDragon_CrystalSaddle_C",
+      "Description": "Vitryon Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_Hydra2Saddle_C",
+      "Description": "Khoron Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_QilinSaddle_C",
+      "Description": "Qilin Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_XWingSaddle_C",
+      "Description": "Xeranox Saddle",
+      "Mod": "Dragontopia"
+    },
+    {
+      "Category": "Saddles",
+      "IsHarvestable": false,
+      "ClassName": "PrimalItemArmor_TitanDragonSaddle_Platform_C",
+      "Description": "Drathorak Platform Saddle",
+      "Mod": "Dragontopia"
+    }
+  ],
+  "MapSpawners": [
+    {
+      "ClassName": "DinoSpawnEntries_Draco_Lumina_C",
+      "Description": "Draco Lumina",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Draco_Umbra_C",
+      "Description": "Draco Umbra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Gargantar_C",
+      "Description": "Gargantar",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_AngelFox_DT_EL_C",
+      "Description": "Angel Fox DT EL",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_ClayDragons_C",
+      "Description": "Clay Dragons",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_HeavyStoneArmyFly_C",
+      "Description": "Heavy Stone Army Fly",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Khoron_C",
+      "Description": "Khoron",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Qilin_C",
+      "Description": "Qilin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Xeranox_C",
+      "Description": "Xeranox",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_CrystalDragon_C",
+      "Description": "Crystal Dragon (Vitryon)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_Firedragon_C",
+      "Description": "Fire Dragon (Pyraxus)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_GrassDragon_C",
+      "Description": "Grass Dragon (Silvanor)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoSpawnEntries_IceDragon_C",
+      "Description": "Ice Dragon (Nanuqo)",
+      "Mod": "Dragontopia"
+    }
+  ],
+  "SupplyCrates": [
+    {
+      "ClassName": "SupplyCrate_DT_Base_C",
+      "Description": "Beacon (base class)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl10_C",
+      "Description": "Level 10 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl25_C",
+      "Description": "Level 25 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl35_C",
+      "Description": "Level 35 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl50_C",
+      "Description": "Level 50 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl65_C",
+      "Description": "Level 65 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_DT_Lvl80_C",
+      "Description": "Level 80 Beacon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_ElementVeinReward_Base_C",
+      "Description": "Element Vein Reward (base class)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_ElementVeinReward_Easy_C",
+      "Description": "Element Vein Reward (Easy)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_ElementVeinReward_Medium_C",
+      "Description": "Element Vein Reward (Medium)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_ElementVeinReward_Hard_C",
+      "Description": "Element Vein Reward (Hard)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_OutpostBossReward_C",
+      "Description": "Outpost Boss Reward",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_TitanDragonBoss_C",
+      "Description": "Boss Loot - Drathorak",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_TitanDragonBoss_Gamma_C",
+      "Description": "Boss Loot - Drathorak (Gamma)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_TitanDragonBoss_Beta_C",
+      "Description": "Boss Loot - Drathorak (Beta)",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "SupplyCrate_TitanDragonBoss_Alpha_C",
+      "Description": "Boss Loot - Drathorak (Alpha)",
+      "Mod": "Dragontopia"
+    }
+  ],
+  "Inventories": [
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_AlphaCarno_C",
+      "Description": "Drop Inventory - Dragon Scale Alpha Carno",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_AlphaRaptor_C",
+      "Description": "Drop Inventory - Dragon Scale Alpha Raptor",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_AlphaRex_C",
+      "Description": "Drop Inventory - Dragon Scale Alpha Rex",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_Base_C",
+      "Description": "Drop Inventory - Dragon Scale Base",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_ClassicCrystal_C",
+      "Description": "Drop Inventory - Dragon Scale Classic Crystal",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_ClassicFire_C",
+      "Description": "Drop Inventory - Dragon Scale Classic Fire",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_ClassicGrass_C",
+      "Description": "Drop Inventory - Dragon Scale Classic Grass",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_ClassicIce_C",
+      "Description": "Drop Inventory - Dragon Scale Classic Ice",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_ClassicShoulderPet_C",
+      "Description": "Drop Inventory - Dragon Scale Classic Shoulder Pet",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_Gargantar_C",
+      "Description": "Drop Inventory - Dragon Scale Gargantar",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_HydraQuartz_C",
+      "Description": "Drop Inventory - Dragon Scale Hydra Quartz",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_HydraToxic_C",
+      "Description": "Drop Inventory - Dragon Scale Hydra Toxic",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_Lumina_C",
+      "Description": "Drop Inventory - Dragon Scale Lumina",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_Qilin_C",
+      "Description": "Drop Inventory - Dragon Scale Qilin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_DragonScale_Umbra_C",
+      "Description": "Drop Inventory - Dragon Scale Umbra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_C",
+      "Description": "Drop Inventory - Dragon",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_ClassicCrystal_C",
+      "Description": "Drop Inventory - Dragon Classic Crystal",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_ClassicFire_C",
+      "Description": "Drop Inventory - Dragon Classic Fire",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_ClassicGrass_C",
+      "Description": "Drop Inventory - Dragon Classic Grass",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_ClassicIce_C",
+      "Description": "Drop Inventory - Dragon Classic Ice",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Gargantar_C",
+      "Description": "Drop Inventory - Dragon Gargantar",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_HydraToxic_C",
+      "Description": "Drop Inventory - Dragon Hydra Toxic",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Hydra_C",
+      "Description": "Drop Inventory - Dragon Hydra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Lumina_C",
+      "Description": "Drop Inventory - Dragon Lumina",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Qilin_C",
+      "Description": "Drop Inventory - Dragon Qilin",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_ShoulderPet_C",
+      "Description": "Drop Inventory - Dragon Shoulder Pet",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Umbra_C",
+      "Description": "Drop Inventory - Dragon Umbra",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_Dragon_Xwing_C",
+      "Description": "Drop Inventory - Dragon Xwing",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_TitanDragonBoss_Alpha_C",
+      "Description": "Drop Inventory - Titan Dragon Boss Alpha",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_TitanDragonBoss_Beta_C",
+      "Description": "Drop Inventory - Titan Dragon Boss Beta",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_TitanDragonBoss_C",
+      "Description": "Drop Inventory - Titan Dragon Boss",
+      "Mod": "Dragontopia"
+    },
+    {
+      "ClassName": "DinoDropInventoryComponent_TitanDragonBoss_Gamma_C",
+      "Description": "Drop Inventory - Titan Dragon Boss Gamma",
+      "Mod": "Dragontopia"
+    }
+  ]
+}

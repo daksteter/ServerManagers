@@ -55,6 +55,7 @@
     <sys:String x:Key="Mod_LostColony">Lost Colony</sys:String>
     <sys:String x:Key="Mod_Astraeos">Astraeos</sys:String>
     <sys:String x:Key="Mod_BobsTallTales">Bob's Tall Tales</sys:String>
+    <sys:String x:Key="Mod_Dragontopia">Dragontopia</sys:String>
     <!--#endregion-->
 
     <!--#region Process Priority -->

@@ -13,6 +13,12 @@ Changes before the fork are in the original project's history.
 
 - **Dragontopia** (`Dragontopia_WP`) in the map list. It ships with the server like the other official maps, so
   it needs no mod ID. The server has to be updated to the Dragontopia build (game version 101) to run it.
+- **Dragontopia game data**, shown in its own colour: the new dragons (Pyraxus, Nanuqo, Silvanor, Vitryon, Khoron,
+  Zuffin, Qilin, Xeranox, Drathorak) and their Alphas, the Drathorak boss, the stone constructs, the saddle engrams,
+  eggs and saddles, and the map's spawners, supply crates and drop inventories. Gargantar, Lumina, Umbra and the
+  Drake Claw moved to this group, as they now spawn only on Dragontopia. The new dragons can't have their spawn
+  weights set yet: the wiki doesn't list their name tags. Dragontopia's other engrams and items (potions, armour,
+  airships, structures) aren't on the wiki yet; they can be added by class name.
 
 ## [1.2.2] - 2026-11-28
 

@@ -2795,6 +2795,9 @@
                                                             <DataTrigger Binding="{Binding Mod}" Value="BobsTallTales">
                                                                 <Setter Property="Background" Value="#FFFFD6D6" />
                                                             </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Mod}" Value="Dragontopia">
+                                                                <Setter Property="Background" Value="#FFE0C2" />
+                                                            </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </DataGrid.RowStyle>
@@ -3180,6 +3183,9 @@
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding Mod}" Value="BobsTallTales">
                                                                 <Setter Property="Background" Value="#FFFFD6D6" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Mod}" Value="Dragontopia">
+                                                                <Setter Property="Background" Value="#FFE0C2" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -3747,6 +3753,9 @@
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding Mod}" Value="BobsTallTales">
                                                             <Setter Property="Background" Value="#FFFFD6D6" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Mod}" Value="Dragontopia">
+                                                            <Setter Property="Background" Value="#FFE0C2" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

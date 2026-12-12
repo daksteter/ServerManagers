@@ -43,7 +43,7 @@ See [Requirements](#requirements) and [Setting up a server](#setting-up-a-server
   a profile or takes one over from an existing server installation; custom sections take any INI line the app
   doesn't cover.
 - Game data for the official maps, creatures, items, engrams, spawners and supply crates, including Lost Colony,
-  Astraeos and Bob's Tall Tales content.
+  Astraeos, Dragontopia and Bob's Tall Tales content.
 
 ![The Dino Settings section: sliders and boxes for tame limits, damage, resistance and drain multipliers.](docs/images/settings-dinos.png)
 
