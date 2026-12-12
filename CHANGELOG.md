@@ -9,6 +9,8 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-11
+
 ### Added
 
 - **Dragontopia** (`Dragontopia_WP`) in the map list. It ships with the server like the other official maps, so
