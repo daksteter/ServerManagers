@@ -9,6 +9,8 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-11
+
 ### Changed
 
 - **New-version notice while the app runs.** It used to check only at startup, so an app left running never heard
