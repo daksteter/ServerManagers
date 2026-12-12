@@ -88,5 +88,33 @@ namespace ServerManagerTool.UnitTests
         {
             Assert.IsNull(AppUpdateHelper.GetNewerRelease(json, Running));
         }
+
+        [TestMethod]
+        [DataRow("1.3.0", "", true)]       // nothing announced yet
+        [DataRow("1.3.0", null, true)]
+        [DataRow("1.3.0", "1.2.2", true)]  // a newer release than the one announced
+        [DataRow("1.3.0", "1.3.0", false)] // announced already (also after a restart)
+        [DataRow("1.3.0", "1.3.1", false)]
+        [DataRow("1.3.0", "junk", true)]
+        public void ShouldNotify_EachReleaseOnce(string version, string notified, bool expected)
+        {
+            Assert.AreEqual(expected, AppUpdateHelper.ShouldNotify(Version.Parse(version), notified));
+        }
+
+        [TestMethod]
+        public void ShouldNotify_NoVersion_False()
+        {
+            Assert.IsFalse(AppUpdateHelper.ShouldNotify(null, ""));
+        }
+
+        [TestMethod]
+        [DataRow(360, 360)]
+        [DataRow(1, 1)]
+        [DataRow(0, 360)]   // not set: the default, 6 hours
+        [DataRow(-5, 360)]
+        public void GetCheckInterval_Minutes(int minutes, int expectedMinutes)
+        {
+            Assert.AreEqual(TimeSpan.FromMinutes(expectedMinutes), AppUpdateHelper.GetCheckInterval(minutes));
+        }
     }
 }

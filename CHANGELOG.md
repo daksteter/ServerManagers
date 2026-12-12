@@ -9,6 +9,13 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+### Changed
+
+- **New-version notice while the app runs.** It used to check only at startup, so an app left running never heard
+  of a release. It now checks again every 6 hours, and a new version also gets a notification from the tray icon
+  the first time it's found (once per version, also across restarts); clicking it opens the release page. The
+  setting is now called **Check for new versions**.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added

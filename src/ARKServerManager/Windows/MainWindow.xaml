@@ -545,6 +545,8 @@
         </Grid>
 
         <tb:TaskbarIcon
+            x:Name="TrayIcon"
+            TrayBalloonTipClicked="TrayIcon_TrayBalloonTipClicked"
             Visibility="Visible"
             ToolTipText="{Binding Title}"
             IconSource="../Art/favicon.ico"

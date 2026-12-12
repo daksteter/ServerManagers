@@ -596,8 +596,11 @@ What's left before a public release (not planned soon). The repo is a public Git
       Done in November 2026 for the notice: at startup the main window asks GitHub's API for the latest release
       (`AppLatestReleaseApiUrl`, `Utils\AppUpdateHelper.cs`) and, when its tag is newer, shows "Version x.y.z is
       available" next to the version, opening the release page (only github.com pages are opened). Off with
-      **Check for a new version at startup** in Settings; failures (no network, GitHub's hourly limit) are only logged.
+      **Check for new versions** in Settings; failures (no network, GitHub's hourly limit) are only logged.
       The patch-notes button opens the Releases page. One-click updates (above) stay optional, for later.
+      December 2026: a running app checks again every 6 hours (`AppUpdateCheckIntervalMinutes`, application
+      setting, 360), and the tray icon announces each new version once with a notification that opens the release
+      page (`AppUpdateNotifiedVersion` remembers the last one announced, across restarts).
 - [x] **GitHub Actions** (both run on GitHub in November 2026: the first Build passed, and a trial Release run
       built the zip): `build.yml` builds and tests every push to `main` and
       every pull request (Markdown-only changes skipped; a newer push cancels a running build). `release.yml` runs

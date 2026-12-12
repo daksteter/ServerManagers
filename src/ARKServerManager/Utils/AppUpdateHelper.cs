@@ -17,9 +17,34 @@ namespace ServerManagerTool.Utils
         private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(15);
 
         /// <summary>
+        /// How often a running app checks again, when the setting doesn't say: every 6 hours (GitHub allows 60
+        /// requests an hour without an account).
+        /// </summary>
+        internal static readonly TimeSpan DefaultCheckInterval = TimeSpan.FromHours(6);
+
+        /// <summary>
         /// A release newer than the running app, and its page on GitHub.
         /// </summary>
         internal sealed record AppRelease(Version Version, string Url);
+
+        /// <summary>
+        /// The time between checks for a setting in minutes (the default for 0 or less).
+        /// </summary>
+        internal static TimeSpan GetCheckInterval(int minutes) =>
+            minutes > 0 ? TimeSpan.FromMinutes(minutes) : DefaultCheckInterval;
+
+        /// <summary>
+        /// Whether to announce <paramref name="version"/> with a notification: not if that version (or a later one)
+        /// was announced already, so each release is announced once.
+        /// </summary>
+        internal static bool ShouldNotify(Version version, string notifiedVersion)
+        {
+            if (version is null)
+                return false;
+
+            var notified = ParseVersion(notifiedVersion);
+            return notified is null || Normalize(version) > notified;
+        }
 
         /// <summary>
         /// The latest release, if it's newer than <paramref name="currentVersion"/>. Null when it isn't, and when GitHub

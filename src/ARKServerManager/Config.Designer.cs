@@ -2639,7 +2639,28 @@ namespace ServerManagerTool {
                 return ((string)(this["AppLatestReleaseApiUrl"]));
             }
         }
-        
+
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("360")]
+        public int AppUpdateCheckIntervalMinutes {
+            get {
+                return ((int)(this["AppUpdateCheckIntervalMinutes"]));
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string AppUpdateNotifiedVersion {
+            get {
+                return ((string)(this["AppUpdateNotifiedVersion"]));
+            }
+            set {
+                this["AppUpdateNotifiedVersion"] = value;
+            }
+        }
+
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]

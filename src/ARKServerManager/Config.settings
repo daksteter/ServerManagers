@@ -686,6 +686,12 @@
     <Setting Name="AppLatestReleaseApiUrl" Type="System.String" Scope="Application">
       <Value Profile="(Default)">https://api.github.com/repos/daksteter/ServerManagers/releases/latest</Value>
     </Setting>
+    <Setting Name="AppUpdateCheckIntervalMinutes" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">360</Value>
+    </Setting>
+    <Setting Name="AppUpdateNotifiedVersion" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="ServerStartMinimized" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>

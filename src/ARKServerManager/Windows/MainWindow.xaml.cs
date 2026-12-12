@@ -1,4 +1,5 @@
-﻿using NLog;
+﻿using Hardcodet.Wpf.TaskbarNotification;
+using NLog;
 using ServerManagerTool.Common;
 using ServerManagerTool.Common.Enums;
 using ServerManagerTool.Common.Lib;
@@ -15,6 +16,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using WPFSharp.Globalizer;
 
 namespace ServerManagerTool
@@ -206,12 +208,23 @@ namespace ServerManagerTool
 
             if (Config.Default.CheckForAppUpdateOnStartup)
                 CheckForAppUpdateAsync().DoNotWait();
+
+            // and again while the app runs (it often runs for weeks in the tray); the setting is read at each check
+            _appUpdateTimer = new DispatcherTimer { Interval = AppUpdateHelper.GetCheckInterval(Config.Default.AppUpdateCheckIntervalMinutes) };
+            _appUpdateTimer.Tick += (s, args) =>
+            {
+                if (Config.Default.CheckForAppUpdateOnStartup)
+                    CheckForAppUpdateAsync().DoNotWait();
+            };
+            _appUpdateTimer.Start();
         }
 
+        private DispatcherTimer _appUpdateTimer;
         private string _newReleaseUrl;
 
         /// <summary>
-        /// Asks GitHub for the latest release, and shows a link to it next to the version when it's newer.
+        /// Asks GitHub for the latest release, and shows a link to it next to the version when it's newer. A version
+        /// not announced before also gets a notification from the tray icon, once.
         /// </summary>
         private async Task CheckForAppUpdateAsync()
         {
@@ -221,12 +234,24 @@ namespace ServerManagerTool
                 return;
 
             // back on the UI thread (the await resumes where it started)
+            var version = release.Version.ToString(3);
+            var label = string.Format(_globalizer.GetResourceString("MainWindow_UpdateAvailableLabel"), version);
             _newReleaseUrl = release.Url;
-            UpdateAvailableRun.Text = string.Format(_globalizer.GetResourceString("MainWindow_UpdateAvailableLabel"), release.Version.ToString(3));
+            UpdateAvailableRun.Text = label;
             UpdateAvailableText.Visibility = Visibility.Visible;
+
+            if (AppUpdateHelper.ShouldNotify(release.Version, Config.Default.AppUpdateNotifiedVersion))
+            {
+                Config.Default.AppUpdateNotifiedVersion = version;
+                TrayIcon.ShowBalloonTip(label, _globalizer.GetResourceString("MainWindow_UpdateAvailableNotificationLabel"), BalloonIcon.Info);
+            }
         }
 
-        private void UpdateAvailable_Click(object sender, RoutedEventArgs e)
+        private void UpdateAvailable_Click(object sender, RoutedEventArgs e) => OpenNewRelease();
+
+        private void TrayIcon_TrayBalloonTipClicked(object sender, RoutedEventArgs e) => OpenNewRelease();
+
+        private void OpenNewRelease()
         {
             if (!string.IsNullOrWhiteSpace(_newReleaseUrl))
                 ProcessUtils.OpenWithShell(_newReleaseUrl);
@@ -268,6 +293,7 @@ namespace ServerManagerTool
 
         protected override void OnClosed(EventArgs e)
         {
+            _appUpdateTimer?.Stop();
             GlobalizedApplication.Instance.GlobalizationManager.ResourceDictionaryChangedEvent -= ResourceDictionaryChangedEvent;
 
             base.OnClosed(e);
