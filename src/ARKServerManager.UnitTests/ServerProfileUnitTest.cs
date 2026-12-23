@@ -243,6 +243,8 @@ namespace ServerManagerTool.UnitTests
             "ElementalIslandShutdownFrequencyMultiplier", "ElementalIslandShutdownDurationMultiplier",
             "NumGachasPerTribeForPenalty", "GachasOverTribeLimitPenalty", "LimitReplicatorsPerSaddle",
             "LimitCloningChambersInTribeNum", "LimitCloningChambersInRangeNum", "LimitCloningChambersRange",
+            "MaxActiveDTAttackOutposts", "MaxActiveDTDefendOutposts", "MaxActiveDTDragonNestOutposts",
+            "MaxActiveDTTrenchDragonNestOutposts", "MaxActiveDTGoldIslands",
         ];
 
         [TestMethod]
@@ -286,11 +288,21 @@ namespace ServerManagerTool.UnitTests
                 profile.LimitCloningChambersInTribeNum = new(true, -1);
                 profile.LimitCloningChambersInRangeNum = new(true, 20);
                 profile.LimitCloningChambersRange = new(true, 25000);
+                profile.MaxActiveDTAttackOutposts = new(true, 1);
+                profile.MaxActiveDTDefendOutposts = new(true, 2);
+                profile.MaxActiveDTDragonNestOutposts = new(true, 3);
+                profile.MaxActiveDTTrenchDragonNestOutposts = new(true, 0);
+                profile.MaxActiveDTGoldIslands = new(true, 12);
                 profile.SaveConfigFile(dir);
 
                 var gameUserSettings = File.ReadAllText(Path.Combine(dir, "GameUserSettings.ini"));
                 Assert.Contains("ElementalIslandShutdownFrequencyMultiplier=0.000000", gameUserSettings);
                 Assert.Contains("ElementalIslandShutdownDurationMultiplier=2.000000", gameUserSettings);
+                Assert.Contains("MaxActiveDTAttackOutposts=1", gameUserSettings);
+                Assert.Contains("MaxActiveDTDefendOutposts=2", gameUserSettings);
+                Assert.Contains("MaxActiveDTDragonNestOutposts=3", gameUserSettings);
+                Assert.Contains("MaxActiveDTTrenchDragonNestOutposts=0", gameUserSettings);
+                Assert.Contains("MaxActiveDTGoldIslands=12", gameUserSettings);
 
                 var game = File.ReadAllText(Path.Combine(dir, "Game.ini"));
                 Assert.Contains("NumGachasPerTribeForPenalty=150", game);
@@ -309,6 +321,11 @@ namespace ServerManagerTool.UnitTests
                 Assert.IsTrue(loaded.LimitCloningChambersInTribeNum.Equals(-1));
                 Assert.IsTrue(loaded.LimitCloningChambersInRangeNum.Equals(20));
                 Assert.IsTrue(loaded.LimitCloningChambersRange.Equals(25000));
+                Assert.IsTrue(loaded.MaxActiveDTAttackOutposts.Equals(1));
+                Assert.IsTrue(loaded.MaxActiveDTDefendOutposts.Equals(2));
+                Assert.IsTrue(loaded.MaxActiveDTDragonNestOutposts.Equals(3));
+                Assert.IsTrue(loaded.MaxActiveDTTrenchDragonNestOutposts.Equals(0));
+                Assert.IsTrue(loaded.MaxActiveDTGoldIslands.Equals(12));
             }
             finally
             {

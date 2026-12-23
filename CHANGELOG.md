@@ -15,7 +15,8 @@ Changes before the fork are in the original project's history.
   its own defaults otherwise:
   - **Rules > Dragontopia:** the time between Elemental Island shutdowns and how long they last (v104.5). At 1,
     the official setting, the island shuts down every 3 in-game days; 0 keeps it shut down (safe), or, for the
-    length, charged.
+    length, charged. Also the maximum number of active attack and defend outposts, dragon nests, trench dragon
+    nests and gold islands, which the server reads but the patch notes don't mention.
   - **Rules > Hexagons:** **Disable hexagon spending**, the `-DisableHexagonStore` launch option official
     Dragontopia servers use (v101.16): hexagons can't be spent and the Hexagon Store can't be opened.
   - **Dino Settings > Gacha limit:** how many deployed Gachas a tribe can have before their feeding interval gets

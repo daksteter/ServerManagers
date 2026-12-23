@@ -411,8 +411,9 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
     `ElementalIslandShutdownDurationMultiplier` (floats, default 1 per the notes, `WriteIfNotValue`). The notes'
     example `…FrequencyMultiplier=1.66667` with "reduced the default interval … from 5 to 3 in-game days", and "0
     keeps the island permanently shut down", mean it scales the time between shutdowns.
-  - Launch option (Rules > Hexagons): `-DisableHexagonStore` (v101.16). It's not in the exe (only the older Game.ini
-    `bDisableHexagonStore` is), but the exe has the blueprint `HasLaunchOption`, so the game content checks it.
+  - Launch option (Rules > Hexagons): `-DisableHexagonStore` (v101.16). The Dec 11 exe didn't have it (only the
+    older Game.ini `bDisableHexagonStore`), though game content could check it through `HasLaunchOption`. Build
+    27616813 (Dec 23) reads it in the exe (`disableHexagonStore`, after `resetdecay`).
   - Game.ini, nullable (the notes give the official values, not the unofficial defaults): `NumGachasPerTribeForPenalty`
     (int), `GachasOverTribeLimitPenalty` (float) (Dinos); `LimitReplicatorsPerSaddle`, `LimitCloningChambersInTribeNum`,
     `LimitCloningChambersInRangeNum` (ints), `LimitCloningChambersRange` (a float in the server, whole units here
@@ -425,6 +426,29 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
     minus under a U+2212 culture, values read back) and check the launch option. On the test copy: the four groups
     show; changed values were written on Save (GameUserSettings, Game.ini, `RunServer.cmd`) and were gone after
     resetting Rules, Dino Settings and Structures and saving again.
+- [x] Dec 23 server build 27616813 (version 104.11; no patch notes after v104.5): a full inventory, not just the
+      patch notes, with `tools\ServerConfig\config_keys.py`. The game mode's reflection table (470 properties, 276
+      config, an array or map counted once; found from `bDisableHexagonStore`, then its pointer array and the
+      class's `FClassParams`, whose counts are one UE 5.1+ bitfield) gives every Game.ini key. The UTF-16 literals
+      in the code that reads the manager's GameUserSettings keys and launch options give the rest. Config
+      properties are also read from `[ServerSettings]`: `MaxActiveOutposts` (GameUserSettings on the wiki, ASA 70)
+      has no literal, the new Dragontopia ones do. `tools\ServerConfig\baseline.txt` keeps this build's names, so
+      the next build's run lists exactly what's new.
+  - Added (Rules > Dragontopia, GameUserSettings, nullable like `MaxActiveOutposts`): `MaxActiveDTAttackOutposts`,
+    `MaxActiveDTDefendOutposts`, `MaxActiveDTDragonNestOutposts`, `MaxActiveDTTrenchDragonNestOutposts`,
+    `MaxActiveDTGoldIslands` (int config properties, read by name next to the outpost keys). The only other
+    Dragontopia properties are the Elemental Island keys (already added) and runtime state (`PendingMarketPayments`).
+  - Not added: about 100 older keys the server reads but the wiki doesn't document (per-kill XP multipliers,
+    recall beacon, dino stacking detection, `Max*SP` single-player outpost limits, mesh checking, RTS mode scales,
+    blueprint quality caps, class speed / stamina multipliers and others). Without the previous exe there's no way
+    to tell which of them are new.
+  - Found: two Game.ini keys the manager writes aren't read from Game.ini. `AdjustableMutagenSpawnDelayMultiplier`
+    is a game-mode property without the config flag, and `PreventBreedingForClassNames` is a game-state property
+    without it; neither is read by name (no UTF-16 literal). Not changed yet.
+  - Found: launch options the manager can write that aren't in the exe: `-d3d10`, `-sm4`, `-lowmemory` and
+    `-insecure` (UE4 and Steam options, still in the UI). GameUserSettings keys with no literal in the exe: the
+    `[Ragnarok]` section's five, `MaxTrainCars` and `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them
+    (the game content is compressed, so not searched). Not changed yet.
 
 ### M8. Links, text and branding
 

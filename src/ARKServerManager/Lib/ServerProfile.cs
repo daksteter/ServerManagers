@@ -79,6 +79,11 @@ namespace ServerManagerTool.Lib
             this.ClearNullableValue(LimitCloningChambersInTribeNumProperty);
             this.ClearNullableValue(LimitCloningChambersInRangeNumProperty);
             this.ClearNullableValue(LimitCloningChambersRangeProperty);
+            this.ClearNullableValue(MaxActiveDTAttackOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTDefendOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTDragonNestOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTTrenchDragonNestOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTGoldIslandsProperty);
 
             // initialise the complex properties
             this.DinoSpawnWeightMultipliers = new AggregateIniValueList<DinoSpawn>(nameof(DinoSpawnWeightMultipliers), GameData.GetDinoSpawns);
@@ -2041,6 +2046,47 @@ namespace ServerManagerTool.Lib
         {
             get { return (float)GetValue(ElementalIslandShutdownDurationMultiplierProperty); }
             set { SetValue(ElementalIslandShutdownDurationMultiplierProperty, value); }
+        }
+
+        // Dragontopia's outposts: int config properties of the game mode, like MaxActiveOutposts (server build 27616813)
+        public static readonly DependencyProperty MaxActiveDTAttackOutpostsProperty = DependencyProperty.Register(nameof(MaxActiveDTAttackOutposts), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 5)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules)]
+        public NullableValue<int> MaxActiveDTAttackOutposts
+        {
+            get { return (NullableValue<int>)GetValue(MaxActiveDTAttackOutpostsProperty); }
+            set { SetValue(MaxActiveDTAttackOutpostsProperty, value); }
+        }
+
+        public static readonly DependencyProperty MaxActiveDTDefendOutpostsProperty = DependencyProperty.Register(nameof(MaxActiveDTDefendOutposts), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 5)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules)]
+        public NullableValue<int> MaxActiveDTDefendOutposts
+        {
+            get { return (NullableValue<int>)GetValue(MaxActiveDTDefendOutpostsProperty); }
+            set { SetValue(MaxActiveDTDefendOutpostsProperty, value); }
+        }
+
+        public static readonly DependencyProperty MaxActiveDTDragonNestOutpostsProperty = DependencyProperty.Register(nameof(MaxActiveDTDragonNestOutposts), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 5)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules)]
+        public NullableValue<int> MaxActiveDTDragonNestOutposts
+        {
+            get { return (NullableValue<int>)GetValue(MaxActiveDTDragonNestOutpostsProperty); }
+            set { SetValue(MaxActiveDTDragonNestOutpostsProperty, value); }
+        }
+
+        public static readonly DependencyProperty MaxActiveDTTrenchDragonNestOutpostsProperty = DependencyProperty.Register(nameof(MaxActiveDTTrenchDragonNestOutposts), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 5)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules)]
+        public NullableValue<int> MaxActiveDTTrenchDragonNestOutposts
+        {
+            get { return (NullableValue<int>)GetValue(MaxActiveDTTrenchDragonNestOutpostsProperty); }
+            set { SetValue(MaxActiveDTTrenchDragonNestOutpostsProperty, value); }
+        }
+
+        public static readonly DependencyProperty MaxActiveDTGoldIslandsProperty = DependencyProperty.Register(nameof(MaxActiveDTGoldIslands), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 5)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules)]
+        public NullableValue<int> MaxActiveDTGoldIslands
+        {
+            get { return (NullableValue<int>)GetValue(MaxActiveDTGoldIslandsProperty); }
+            set { SetValue(MaxActiveDTGoldIslandsProperty, value); }
         }
 
         public static readonly DependencyProperty DisableGenesisMissionsProperty = DependencyProperty.Register(nameof(DisableGenesisMissions), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
@@ -6051,6 +6097,11 @@ namespace ServerManagerTool.Lib
             this.ClearValue(ValgueroMemorialEntriesProperty);
             this.ClearValue(ElementalIslandShutdownFrequencyMultiplierProperty);
             this.ClearValue(ElementalIslandShutdownDurationMultiplierProperty);
+            this.ClearNullableValue(MaxActiveDTAttackOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTDefendOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTDragonNestOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTTrenchDragonNestOutpostsProperty);
+            this.ClearNullableValue(MaxActiveDTGoldIslandsProperty);
         }
 
         public void ResetServerDetailsSection()
@@ -6853,6 +6904,11 @@ namespace ServerManagerTool.Lib
             this.SetValue(ValgueroMemorialEntriesProperty, sourceProfile.ValgueroMemorialEntries);
             this.SetValue(ElementalIslandShutdownFrequencyMultiplierProperty, sourceProfile.ElementalIslandShutdownFrequencyMultiplier);
             this.SetValue(ElementalIslandShutdownDurationMultiplierProperty, sourceProfile.ElementalIslandShutdownDurationMultiplier);
+            this.SetNullableValue(MaxActiveDTAttackOutpostsProperty, sourceProfile.MaxActiveDTAttackOutposts);
+            this.SetNullableValue(MaxActiveDTDefendOutpostsProperty, sourceProfile.MaxActiveDTDefendOutposts);
+            this.SetNullableValue(MaxActiveDTDragonNestOutpostsProperty, sourceProfile.MaxActiveDTDragonNestOutposts);
+            this.SetNullableValue(MaxActiveDTTrenchDragonNestOutpostsProperty, sourceProfile.MaxActiveDTTrenchDragonNestOutposts);
+            this.SetNullableValue(MaxActiveDTGoldIslandsProperty, sourceProfile.MaxActiveDTGoldIslands);
         }
 
         private void SyncServerDetails(ServerProfile sourceProfile)

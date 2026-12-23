@@ -4911,6 +4911,16 @@ Wildcard hasn't documented this option.</sys:String>
     <sys:String x:Key="ServerSettings_ElementalIslandShutdownFrequencyMultiplierTooltip">Scales the time between the Elemental Island's shutdowns on Dragontopia: 1 is every 3 in-game days (the official setting), 1.66667 every 5 days (as before v104.5), and 0 keeps the island shut down, and safe, all the time (ElementalIslandShutdownFrequencyMultiplier).</sys:String>
     <sys:String x:Key="ServerSettings_ElementalIslandShutdownDurationMultiplierLabel">Elemental Island shutdown length</sys:String>
     <sys:String x:Key="ServerSettings_ElementalIslandShutdownDurationMultiplierTooltip">Scales how long each Elemental Island shutdown lasts on Dragontopia: 2 doubles it, and 0 keeps the island charged all the time. 1 is the official setting (ElementalIslandShutdownDurationMultiplier).</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTAttackOutpostsLabel">Maximum active attack outposts</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTAttackOutpostsTooltip">How many of Dragontopia's attack outposts can be active at once. Unchecked uses the game's default (MaxActiveDTAttackOutposts).</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTDefendOutpostsLabel">Maximum active defend outposts</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTDefendOutpostsTooltip">How many of Dragontopia's defend outposts can be active at once. Unchecked uses the game's default (MaxActiveDTDefendOutposts).</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTDragonNestOutpostsLabel">Maximum active dragon nests</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTDragonNestOutpostsTooltip">How many of Dragontopia's dragon nest outposts can be active at once. Unchecked uses the game's default (MaxActiveDTDragonNestOutposts).</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTTrenchDragonNestOutpostsLabel">Maximum active trench dragon nests</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTTrenchDragonNestOutpostsTooltip">How many of Dragontopia's trench dragon nest outposts can be active at once. Unchecked uses the game's default (MaxActiveDTTrenchDragonNestOutposts).</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTGoldIslandsLabel">Maximum active gold islands</sys:String>
+    <sys:String x:Key="ServerSettings_MaxActiveDTGoldIslandsTooltip">How many of Dragontopia's gold islands can be active at once. Unchecked uses the game's default (MaxActiveDTGoldIslands).</sys:String>
     <sys:String x:Key="ServerSettings_GachaLimitLabel">Gacha limit</sys:String>
     <sys:String x:Key="ServerSettings_NumGachasPerTribeForPenaltyLabel">Gachas per tribe before the penalty</sys:String>
     <sys:String x:Key="ServerSettings_NumGachasPerTribeForPenaltyTooltip">Tribes with more deployed Gachas than this get a longer Gacha feeding interval; -1 turns the limit off. Unchecked uses the server default; official servers use 100 (NumGachasPerTribeForPenalty).</sys:String>

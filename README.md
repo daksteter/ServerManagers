@@ -271,6 +271,8 @@ the zip is kept as a workflow artifact for a week, and nothing is released.
 
 - `docs/PORTING-PLAN.md` explains what was changed for ASA and why.
 - `tools/UiDriver` can drive the app's UI from a shell for testing.
+- `tools/ServerConfig` lists the config keys a new server build reads that the manager doesn't write yet; run it
+  before a release.
 - `tools/Icons/Build-Icons.ps1` generates the app's icons; see the comment at its top to add or change one.
 
 ## Changes
