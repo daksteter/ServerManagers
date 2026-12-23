@@ -9,6 +9,8 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
 ### Added
 
 - **Server options from the recent ASA updates.** All are written only when you change them, so the server keeps
