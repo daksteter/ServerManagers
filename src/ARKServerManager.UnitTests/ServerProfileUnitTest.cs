@@ -223,6 +223,115 @@ namespace ServerManagerTool.UnitTests
             Assert.Contains(" -nosteamclient -game -server", args);
         }
 
+        [TestMethod]
+        public void GetServerArgs_DisableHexagonSpending_IsTheDisableHexagonStoreLaunchOption()
+        {
+            var profile = NewProfile();
+            Assert.DoesNotContain("-DisableHexagonStore", profile.GetServerArgs());
+
+            profile.DisableHexagonSpending = true;
+            Assert.Contains(" -DisableHexagonStore", profile.GetServerArgs());
+        }
+
+        #endregion
+
+        #region Config files
+
+        // Settings added in ASA v97 to v104.5 (docs\PORTING-PLAN.md, M7)
+        private static readonly string[] NewSettingKeys =
+        [
+            "ElementalIslandShutdownFrequencyMultiplier", "ElementalIslandShutdownDurationMultiplier",
+            "NumGachasPerTribeForPenalty", "GachasOverTribeLimitPenalty", "LimitReplicatorsPerSaddle",
+            "LimitCloningChambersInTribeNum", "LimitCloningChambersInRangeNum", "LimitCloningChambersRange",
+        ];
+
+        [TestMethod]
+        public void SaveConfigFile_NewSettingsAtTheirDefaults_AreNotWritten()
+        {
+            var dir = NewTempDir();
+            try
+            {
+                NewProfile().SaveConfigFile(dir);
+
+                var ini = ReadIniFiles(dir);
+                foreach (var key in NewSettingKeys)
+                {
+                    Assert.DoesNotContain(key + "=", ini, key);
+                }
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        [TestMethod]
+        public void SaveConfigFile_NewSettingsChanged_AreWrittenAndReadBack()
+        {
+            var dir = NewTempDir();
+            var culture = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                // a culture whose minus sign isn't ASCII (like sv-SE): the server needs -1
+                var minusCulture = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.GetCultureInfo("en-US").Clone();
+                minusCulture.NumberFormat.NegativeSign = "\u2212";
+                System.Globalization.CultureInfo.CurrentCulture = minusCulture;
+
+                var profile = NewProfile();
+                profile.ElementalIslandShutdownFrequencyMultiplier = 0f;
+                profile.ElementalIslandShutdownDurationMultiplier = 2f;
+                profile.NumGachasPerTribeForPenalty = new(true, 150);
+                profile.GachasOverTribeLimitPenalty = new(true, 2.5f);
+                profile.LimitReplicatorsPerSaddle = new(true, 0);
+                profile.LimitCloningChambersInTribeNum = new(true, -1);
+                profile.LimitCloningChambersInRangeNum = new(true, 20);
+                profile.LimitCloningChambersRange = new(true, 25000);
+                profile.SaveConfigFile(dir);
+
+                var gameUserSettings = File.ReadAllText(Path.Combine(dir, "GameUserSettings.ini"));
+                Assert.Contains("ElementalIslandShutdownFrequencyMultiplier=0.000000", gameUserSettings);
+                Assert.Contains("ElementalIslandShutdownDurationMultiplier=2.000000", gameUserSettings);
+
+                var game = File.ReadAllText(Path.Combine(dir, "Game.ini"));
+                Assert.Contains("NumGachasPerTribeForPenalty=150", game);
+                Assert.Contains("GachasOverTribeLimitPenalty=2.500000", game);
+                Assert.Contains("LimitReplicatorsPerSaddle=0", game);
+                Assert.Contains("LimitCloningChambersInTribeNum=-1", game);
+                Assert.Contains("LimitCloningChambersInRangeNum=20", game);
+                Assert.Contains("LimitCloningChambersRange=25000", game);
+
+                var loaded = ServerProfile.LoadFromConfigFiles(Path.Combine(dir, "Game.ini"), NewProfile());
+                Assert.AreEqual(0f, loaded.ElementalIslandShutdownFrequencyMultiplier);
+                Assert.AreEqual(2f, loaded.ElementalIslandShutdownDurationMultiplier);
+                Assert.IsTrue(loaded.NumGachasPerTribeForPenalty.Equals(150));
+                Assert.IsTrue(loaded.GachasOverTribeLimitPenalty.Equals(2.5f));
+                Assert.IsTrue(loaded.LimitReplicatorsPerSaddle.Equals(0));
+                Assert.IsTrue(loaded.LimitCloningChambersInTribeNum.Equals(-1));
+                Assert.IsTrue(loaded.LimitCloningChambersInRangeNum.Equals(20));
+                Assert.IsTrue(loaded.LimitCloningChambersRange.Equals(25000));
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = culture;
+                Directory.Delete(dir, true);
+            }
+        }
+
+        private static string NewTempDir()
+        {
+            var dir = Path.Combine(Path.GetTempPath(), "AsmUnitTest_" + Path.GetRandomFileName());
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+
+        private static string ReadIniFiles(string dir)
+        {
+            var gameUserSettings = Path.Combine(dir, "GameUserSettings.ini");
+            var game = Path.Combine(dir, "Game.ini");
+            return (File.Exists(gameUserSettings) ? File.ReadAllText(gameUserSettings) : "")
+                + (File.Exists(game) ? File.ReadAllText(game) : "");
+        }
+
         #endregion
 
         #region New profiles

@@ -402,6 +402,29 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
 - [x] Found on the way: the settings page's check boxes and sliders had no accessible name (their label is a
       separate element), so screen readers read "check box". `CheckBoxAndTextBlock` and the `Annotated*Slider`
       controls (`ServerManager.Common\Controls`) now name them after their label.
+- [x] December 2026: options from the ASA v97–v104.5 patch notes (Wildcard's "ASA Server Patch Notes" forum
+      thread; none are on the wiki yet). Checked against the Dec 11 server exe (build 27306884). The two Elemental
+      Island keys are UTF-16 lookups next to the other `[ServerSettings]` keys. The Game.ini keys are config
+      properties, with their types read from the reflection tables (`FPropertyParams`: the name pointer, then the
+      property flags and type byte). That method was first checked on keys with known types.
+  - GameUserSettings (Rules > Dragontopia): `ElementalIslandShutdownFrequencyMultiplier`,
+    `ElementalIslandShutdownDurationMultiplier` (floats, default 1 per the notes, `WriteIfNotValue`). The notes'
+    example `…FrequencyMultiplier=1.66667` with "reduced the default interval … from 5 to 3 in-game days", and "0
+    keeps the island permanently shut down", mean it scales the time between shutdowns.
+  - Launch option (Rules > Hexagons): `-DisableHexagonStore` (v101.16). It's not in the exe (only the older Game.ini
+    `bDisableHexagonStore` is), but the exe has the blueprint `HasLaunchOption`, so the game content checks it.
+  - Game.ini, nullable (the notes give the official values, not the unofficial defaults): `NumGachasPerTribeForPenalty`
+    (int), `GachasOverTribeLimitPenalty` (float) (Dinos); `LimitReplicatorsPerSaddle`, `LimitCloningChambersInTribeNum`,
+    `LimitCloningChambersInRangeNum` (ints), `LimitCloningChambersRange` (a float in the server, whole units here
+    like `LimitGeneratorsRange`) (Structures). -1 means no limit.
+  - Fix: the INI writer cast a `NullableValue<float>` straight to `float` (no setting had used one), and wrote
+    nullable ints with the current culture, whose minus sign can be U+2212 (sv-SE): now the value, formatted en-US.
+    The profile file's `NullableValueConverter` doesn't read a `NullableValue<float>` back either, but only
+    launch options (`[DataMember]`) are stored there, none of them a float; INI settings live in the INI files.
+  - **Test:** unit tests write the INI files to a temp folder (only changed settings are written, -1 with an ASCII
+    minus under a U+2212 culture, values read back) and check the launch option. On the test copy: the four groups
+    show; changed values were written on Save (GameUserSettings, Game.ini, `RunServer.cmd`) and were gone after
+    resetting Rules, Dino Settings and Structures and saving again.
 
 ### M8. Links, text and branding
 

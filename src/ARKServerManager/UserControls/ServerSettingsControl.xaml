@@ -2026,6 +2026,7 @@
 
                                             <cctl:CheckBoxAndTextBlock Grid.Row="0" Grid.Column="0" Margin="5,5,5,0" IsChecked="{Binding DisableHexagonStore, Mode=TwoWay}" Text="{DynamicResource ServerSettings_DisableHexagonStoreLabel}" HorizontalAlignment="Left" ToolTip="{DynamicResource ServerSettings_DisableHexagonStoreTooltip}"/>
                                             <cctl:CheckBoxAndTextBlock Grid.Row="0" Grid.Column="1" Margin="5,5,5,0" IsChecked="{Binding HexStoreAllowOnlyEngramTradeOption, Mode=TwoWay}" Text="{DynamicResource ServerSettings_HexStoreAllowOnlyEngramTradeOptionLabel}" HorizontalAlignment="Left" ToolTip="{DynamicResource ServerSettings_HexStoreAllowOnlyEngramTradeOptionTooltip}"/>
+                                            <cctl:CheckBoxAndTextBlock Grid.Row="0" Grid.Column="2" Margin="5,5,5,0" IsChecked="{Binding DisableHexagonSpending, Mode=TwoWay}" Text="{DynamicResource ServerSettings_DisableHexagonSpendingLabel}" HorizontalAlignment="Left" ToolTip="{DynamicResource ServerSettings_DisableHexagonSpendingTooltip}"/>
 
                                             <cctl:AnnotatedSlider Grid.Row="1" Grid.ColumnSpan="3" Margin="5,5,5,0" Label="{DynamicResource ServerSettings_MaxHexagonsPerCharacterLabel}" Value="{Binding MaxHexagonsPerCharacter}" Suffix="" Minimum="0" Maximum="2000000000" SmallChange="100" LargeChange="1000" TickFrequency="5000" ToolTip="{DynamicResource ServerSettings_MaxHexagonsPerCharacterTooltip}"/>
                                             <cctl:AnnotatedSlider Grid.Row="2" Grid.ColumnSpan="3" Margin="5,5,5,0" Label="{DynamicResource ServerSettings_HexagonRewardMultiplierLabel}" Value="{Binding HexagonRewardMultiplier}" Suffix="{DynamicResource SliderUnits_Multiplier}" Minimum="0" Maximum="10" SmallChange="0.1" LargeChange="1" TickFrequency="1" ToolTip="{DynamicResource ServerSettings_HexagonRewardMultiplierTooltip}"/>
@@ -2083,6 +2084,13 @@
                                                     Suffix="{DynamicResource SliderUnits_Multiplier}"  
                                                     ToolTip="{DynamicResource ServerSettings_Ragnarok_VolcanoIntensityTooltip}"/>
                                         </Grid>
+                                    </GroupBox>
+
+                                    <GroupBox Header="{DynamicResource Mod_Dragontopia}" Style="{StaticResource GroupBoxStyle}">
+                                        <StackPanel>
+                                            <cctl:AnnotatedSlider Margin="1" Label="{DynamicResource ServerSettings_ElementalIslandShutdownFrequencyMultiplierLabel}" Value="{Binding ElementalIslandShutdownFrequencyMultiplier}" Suffix="{DynamicResource SliderUnits_Multiplier}" Minimum="0" Maximum="10" SmallChange="0.1" LargeChange="1" TickFrequency="1" ToolTip="{DynamicResource ServerSettings_ElementalIslandShutdownFrequencyMultiplierTooltip}"/>
+                                            <cctl:AnnotatedSlider Margin="1" Label="{DynamicResource ServerSettings_ElementalIslandShutdownDurationMultiplierLabel}" Value="{Binding ElementalIslandShutdownDurationMultiplier}" Suffix="{DynamicResource SliderUnits_Multiplier}" Minimum="0" Maximum="10" SmallChange="0.1" LargeChange="1" TickFrequency="1" ToolTip="{DynamicResource ServerSettings_ElementalIslandShutdownDurationMultiplierTooltip}"/>
+                                        </StackPanel>
                                     </GroupBox>
 
                                     <GroupBox Header="{DynamicResource ServerSettings_ItemStatClampsLabel}" Style="{StaticResource GroupBoxStyle}">
@@ -2406,6 +2414,13 @@
                                             <cctl:AnnotatedSlider Margin="1" Label="{DynamicResource ServerSettings_MaxCosmoWeaponAmmoLabel}" Value="{Binding MaxCosmoWeaponAmmo}" Minimum="-1" Maximum="1000" SmallChange="1" LargeChange="10" TickFrequency="10" ToolTip="{DynamicResource ServerSettings_MaxCosmoWeaponAmmoTooltip}"/>
                                             <cctl:AnnotatedSlider Margin="1" Label="{DynamicResource ServerSettings_ArmadoggoDeathCooldownLabel}" Value="{Binding ArmadoggoDeathCooldown}" Suffix="{DynamicResource SliderUnits_Seconds}" Minimum="1" Maximum="86400" SmallChange="60" LargeChange="600" TickFrequency="600" ToolTip="{DynamicResource ServerSettings_ArmadoggoDeathCooldownTooltip}"/>
                                             <cctl:AnnotatedSlider Margin="1" Label="{DynamicResource ServerSettings_YoungIceFoxDeathCooldownLabel}" Value="{Binding YoungIceFoxDeathCooldown}" Suffix="{DynamicResource SliderUnits_Seconds}" Minimum="1" Maximum="86400" SmallChange="60" LargeChange="600" TickFrequency="600" ToolTip="{DynamicResource ServerSettings_YoungIceFoxDeathCooldownTooltip}"/>
+                                        </StackPanel>
+                                    </GroupBox>
+
+                                    <GroupBox Header="{DynamicResource ServerSettings_GachaLimitLabel}" Style="{StaticResource GroupBoxStyle}">
+                                        <StackPanel>
+                                            <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_NumGachasPerTribeForPenaltyLabel}" Value="{Binding NumGachasPerTribeForPenalty}" Suffix="{DynamicResource SliderUnits_Dinos}" Minimum="-1" Maximum="1000" SmallChange="1" LargeChange="10" TickFrequency="50" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_NumGachasPerTribeForPenaltyTooltip}"/>
+                                            <cctl:AnnotatedCheckBoxAndFloatSlider Margin="1" Label="{DynamicResource ServerSettings_GachasOverTribeLimitPenaltyLabel}" Value="{Binding GachasOverTribeLimitPenalty}" Minimum="0" Maximum="10" SmallChange="0.1" LargeChange="1" TickFrequency="1" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_GachasOverTribeLimitPenaltyTooltip}"/>
                                         </StackPanel>
                                     </GroupBox>
 
@@ -3384,6 +3399,15 @@
                                         <StackPanel>
                                             <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitGeneratorsNumLabel}" Value="{Binding LimitGeneratorsNum}" Minimum="0" Maximum="100" SmallChange="1" LargeChange="5" TickFrequency="5" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitGeneratorsNumTooltip}"/>
                                             <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitGeneratorsRangeLabel}" Value="{Binding LimitGeneratorsRange}" Suffix="{DynamicResource SliderUnits_Units}" Minimum="0" Maximum="100000" SmallChange="500" LargeChange="5000" TickFrequency="5000" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitGeneratorsRangeTooltip}"/>
+                                        </StackPanel>
+                                    </GroupBox>
+
+                                    <GroupBox Header="{DynamicResource ServerSettings_ReplicatorsAndCloningChambersLabel}" Style="{StaticResource GroupBoxStyle}">
+                                        <StackPanel>
+                                            <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitReplicatorsPerSaddleLabel}" Value="{Binding LimitReplicatorsPerSaddle}" Minimum="-1" Maximum="10" SmallChange="1" LargeChange="1" TickFrequency="1" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitReplicatorsPerSaddleTooltip}"/>
+                                            <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitCloningChambersInTribeNumLabel}" Value="{Binding LimitCloningChambersInTribeNum}" Minimum="-1" Maximum="500" SmallChange="1" LargeChange="10" TickFrequency="25" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitCloningChambersInTribeNumTooltip}"/>
+                                            <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitCloningChambersInRangeNumLabel}" Value="{Binding LimitCloningChambersInRangeNum}" Minimum="-1" Maximum="100" SmallChange="1" LargeChange="5" TickFrequency="5" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitCloningChambersInRangeNumTooltip}"/>
+                                            <cctl:AnnotatedCheckBoxAndIntegerSlider Margin="1" Label="{DynamicResource ServerSettings_LimitCloningChambersRangeLabel}" Value="{Binding LimitCloningChambersRange}" Suffix="{DynamicResource SliderUnits_Units}" Minimum="0" Maximum="100000" SmallChange="500" LargeChange="5000" TickFrequency="5000" VerticalAlignment="Center" ToolTip="{DynamicResource ServerSettings_LimitCloningChambersRangeTooltip}"/>
                                         </StackPanel>
                                     </GroupBox>
 

@@ -9,6 +9,20 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+### Added
+
+- **Server options from the recent ASA updates.** All are written only when you change them, so the server keeps
+  its own defaults otherwise:
+  - **Rules > Dragontopia:** the time between Elemental Island shutdowns and how long they last (v104.5). At 1,
+    the official setting, the island shuts down every 3 in-game days; 0 keeps it shut down (safe), or, for the
+    length, charged.
+  - **Rules > Hexagons:** **Disable hexagon spending**, the `-DisableHexagonStore` launch option official
+    Dragontopia servers use (v101.16): hexagons can't be spent and the Hexagon Store can't be opened.
+  - **Dino Settings > Gacha limit:** how many deployed Gachas a tribe can have before their feeding interval gets
+    a penalty, and the penalty (v97).
+  - **Structures > Tek Replicators and Tek Cloning Chambers:** Tek Replicators per platform saddle, and Tek Cloning
+    Chambers per tribe and within a range (v97). Each has a check box; when it's ticked, -1 means no limit.
+
 ## [1.3.1] - 2026-12-11
 
 ### Changed

@@ -33,6 +33,16 @@ namespace ServerManagerTool.Common.Utils
         {
             string convertedVal;
 
+            // A NullableValue is written as its value (the caller skips one without a value), formatted like the
+            // plain type: en-US, so -1 gets an ASCII minus sign whatever the Windows culture.
+            value = value switch
+            {
+                NullableValue<int> nullableInt => nullableInt.Value,
+                NullableValue<long> nullableLong => nullableLong.Value,
+                NullableValue<float> nullableFloat => nullableFloat.Value,
+                _ => value,
+            };
+
             if (property.PropertyType == typeof(int) || property.PropertyType == typeof(NullableValue<int>))
                 convertedVal = Convert.ToString(value, CultureInfo.GetCultureInfo(DEFAULT_CULTURE_CODE));
             else if (property.PropertyType == typeof(long) || property.PropertyType == typeof(NullableValue<long>))

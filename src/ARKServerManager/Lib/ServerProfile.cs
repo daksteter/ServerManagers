@@ -73,6 +73,12 @@ namespace ServerManagerTool.Lib
             this.ClearNullableValue(MaxActiveCityOutpostsProperty);
             this.ClearNullableValue(LimitGeneratorsNumProperty);
             this.ClearNullableValue(LimitGeneratorsRangeProperty);
+            this.ClearNullableValue(NumGachasPerTribeForPenaltyProperty);
+            this.ClearNullableValue(GachasOverTribeLimitPenaltyProperty);
+            this.ClearNullableValue(LimitReplicatorsPerSaddleProperty);
+            this.ClearNullableValue(LimitCloningChambersInTribeNumProperty);
+            this.ClearNullableValue(LimitCloningChambersInRangeNumProperty);
+            this.ClearNullableValue(LimitCloningChambersRangeProperty);
 
             // initialise the complex properties
             this.DinoSpawnWeightMultipliers = new AggregateIniValueList<DinoSpawn>(nameof(DinoSpawnWeightMultipliers), GameData.GetDinoSpawns);
@@ -2020,6 +2026,23 @@ namespace ServerManagerTool.Lib
             set { SetValue(ValgueroMemorialEntriesProperty, value); }
         }
 
+        // Dragontopia's Elemental Island (ASA v104.5); both default to 1, the official setting
+        public static readonly DependencyProperty ElementalIslandShutdownFrequencyMultiplierProperty = DependencyProperty.Register(nameof(ElementalIslandShutdownFrequencyMultiplier), typeof(float), typeof(ServerProfile), new PropertyMetadata(1.0f));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules, WriteIfNotValue = 1.0f)]
+        public float ElementalIslandShutdownFrequencyMultiplier
+        {
+            get { return (float)GetValue(ElementalIslandShutdownFrequencyMultiplierProperty); }
+            set { SetValue(ElementalIslandShutdownFrequencyMultiplierProperty, value); }
+        }
+
+        public static readonly DependencyProperty ElementalIslandShutdownDurationMultiplierProperty = DependencyProperty.Register(nameof(ElementalIslandShutdownDurationMultiplier), typeof(float), typeof(ServerProfile), new PropertyMetadata(1.0f));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Rules, WriteIfNotValue = 1.0f)]
+        public float ElementalIslandShutdownDurationMultiplier
+        {
+            get { return (float)GetValue(ElementalIslandShutdownDurationMultiplierProperty); }
+            set { SetValue(ElementalIslandShutdownDurationMultiplierProperty, value); }
+        }
+
         public static readonly DependencyProperty DisableGenesisMissionsProperty = DependencyProperty.Register(nameof(DisableGenesisMissions), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
         [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Rules, "bDisableGenesisMissions")]
         public bool DisableGenesisMissions
@@ -2098,6 +2121,15 @@ namespace ServerManagerTool.Lib
         {
             get { return (bool)GetValue(DisableHexagonStoreProperty); }
             set { SetValue(DisableHexagonStoreProperty, value); }
+        }
+
+        // the -DisableHexagonStore launch option (ASA v101.16), not the older Game.ini bDisableHexagonStore above
+        public static readonly DependencyProperty DisableHexagonSpendingProperty = DependencyProperty.Register(nameof(DisableHexagonSpending), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
+        [DataMember]
+        public bool DisableHexagonSpending
+        {
+            get { return (bool)GetValue(DisableHexagonSpendingProperty); }
+            set { SetValue(DisableHexagonSpendingProperty, value); }
         }
 
         public static readonly DependencyProperty HexStoreAllowOnlyEngramTradeOptionProperty = DependencyProperty.Register(nameof(HexStoreAllowOnlyEngramTradeOption), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
@@ -2595,6 +2627,23 @@ namespace ServerManagerTool.Lib
         {
             get { return (bool)GetValue(ForceGachaUnhappyInCavesProperty); }
             set { SetValue(ForceGachaUnhappyInCavesProperty, value); }
+        }
+
+        // Gacha limit (ASA v97): an int and a float in the server; the patch notes give the official values
+        public static readonly DependencyProperty NumGachasPerTribeForPenaltyProperty = DependencyProperty.Register(nameof(NumGachasPerTribeForPenalty), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 100)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Dinos)]
+        public NullableValue<int> NumGachasPerTribeForPenalty
+        {
+            get { return (NullableValue<int>)GetValue(NumGachasPerTribeForPenaltyProperty); }
+            set { SetValue(NumGachasPerTribeForPenaltyProperty, value); }
+        }
+
+        public static readonly DependencyProperty GachasOverTribeLimitPenaltyProperty = DependencyProperty.Register(nameof(GachasOverTribeLimitPenalty), typeof(NullableValue<float>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<float>(false, 3.0f)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Dinos)]
+        public NullableValue<float> GachasOverTribeLimitPenalty
+        {
+            get { return (NullableValue<float>)GetValue(GachasOverTribeLimitPenaltyProperty); }
+            set { SetValue(GachasOverTribeLimitPenaltyProperty, value); }
         }
 
         public static readonly DependencyProperty DestroyTamesOverTheSoftTameLimitProperty = DependencyProperty.Register(nameof(DestroyTamesOverTheSoftTameLimit), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
@@ -3702,6 +3751,40 @@ namespace ServerManagerTool.Lib
             set { SetValue(LimitGeneratorsRangeProperty, value); }
         }
 
+        // Tek Replicator and Tek Cloning Chamber limits (ASA v97); the patch notes give the official values. The range
+        // is a float in the server, like LimitGeneratorsRange: whole units are enough.
+        public static readonly DependencyProperty LimitReplicatorsPerSaddleProperty = DependencyProperty.Register(nameof(LimitReplicatorsPerSaddle), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 1)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Structures)]
+        public NullableValue<int> LimitReplicatorsPerSaddle
+        {
+            get { return (NullableValue<int>)GetValue(LimitReplicatorsPerSaddleProperty); }
+            set { SetValue(LimitReplicatorsPerSaddleProperty, value); }
+        }
+
+        public static readonly DependencyProperty LimitCloningChambersInTribeNumProperty = DependencyProperty.Register(nameof(LimitCloningChambersInTribeNum), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 50)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Structures)]
+        public NullableValue<int> LimitCloningChambersInTribeNum
+        {
+            get { return (NullableValue<int>)GetValue(LimitCloningChambersInTribeNumProperty); }
+            set { SetValue(LimitCloningChambersInTribeNumProperty, value); }
+        }
+
+        public static readonly DependencyProperty LimitCloningChambersInRangeNumProperty = DependencyProperty.Register(nameof(LimitCloningChambersInRangeNum), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 10)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Structures)]
+        public NullableValue<int> LimitCloningChambersInRangeNum
+        {
+            get { return (NullableValue<int>)GetValue(LimitCloningChambersInRangeNumProperty); }
+            set { SetValue(LimitCloningChambersInRangeNumProperty, value); }
+        }
+
+        public static readonly DependencyProperty LimitCloningChambersRangeProperty = DependencyProperty.Register(nameof(LimitCloningChambersRange), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 10000)));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Structures)]
+        public NullableValue<int> LimitCloningChambersRange
+        {
+            get { return (NullableValue<int>)GetValue(LimitCloningChambersRangeProperty); }
+            set { SetValue(LimitCloningChambersRangeProperty, value); }
+        }
+
         public static readonly DependencyProperty GenesisUseStructuresPreventionVolumesProperty = DependencyProperty.Register(nameof(GenesisUseStructuresPreventionVolumes), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
         [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Structures, "bGenesisUseStructuresPreventionVolumes")]
         public bool GenesisUseStructuresPreventionVolumes
@@ -4484,6 +4567,11 @@ namespace ServerManagerTool.Lib
             if (this.AlwaysTickDedicatedSkeletalMeshes)
             {
                 serverArgs.Append(" -AlwaysTickDedicatedSkeletalMeshes");
+            }
+
+            if (this.DisableHexagonSpending)
+            {
+                serverArgs.Append(" -DisableHexagonStore");
             }
 
             if (this.GBUsageToForceRestart.HasValue)
@@ -5688,6 +5776,8 @@ namespace ServerManagerTool.Lib
             this.ClearValue(AllowSpeedLevelingProperty);
             this.ClearValue(DisableBurrowDecayTimersProperty);
             this.ClearValue(ForceGachaUnhappyInCavesProperty);
+            this.ClearNullableValue(NumGachasPerTribeForPenaltyProperty);
+            this.ClearNullableValue(GachasOverTribeLimitPenaltyProperty);
             this.ClearValue(DestroyTamesOverTheSoftTameLimitProperty);
             this.ClearValue(MaxTamedDinos_SoftTameLimitProperty);
             this.ClearValue(MaxTamedDinos_SoftTameLimit_CountdownForDeletionDurationProperty);
@@ -5918,6 +6008,7 @@ namespace ServerManagerTool.Lib
 
             this.ClearValue(MaxHexagonsPerCharacterProperty);
             this.ClearValue(DisableHexagonStoreProperty);
+            this.ClearValue(DisableHexagonSpendingProperty);
             this.ClearValue(HexStoreAllowOnlyEngramTradeOptionProperty);
             this.ClearValue(HexagonRewardMultiplierProperty);
             this.ClearValue(HexagonCostMultiplierProperty);
@@ -5958,6 +6049,8 @@ namespace ServerManagerTool.Lib
             this.ClearValue(MaxTrainCarsProperty);
             this.ClearValue(WorldBossKingKaijuSpawnTimeProperty);
             this.ClearValue(ValgueroMemorialEntriesProperty);
+            this.ClearValue(ElementalIslandShutdownFrequencyMultiplierProperty);
+            this.ClearValue(ElementalIslandShutdownDurationMultiplierProperty);
         }
 
         public void ResetServerDetailsSection()
@@ -6033,6 +6126,10 @@ namespace ServerManagerTool.Lib
             this.ClearValue(WirelessCraftingRangeOverrideProperty);
             this.ClearNullableValue(LimitGeneratorsNumProperty);
             this.ClearNullableValue(LimitGeneratorsRangeProperty);
+            this.ClearNullableValue(LimitReplicatorsPerSaddleProperty);
+            this.ClearNullableValue(LimitCloningChambersInTribeNumProperty);
+            this.ClearNullableValue(LimitCloningChambersInRangeNumProperty);
+            this.ClearNullableValue(LimitCloningChambersRangeProperty);
         }
 
         public void ResetSupplyCrateOverridesSection()
@@ -6457,6 +6554,8 @@ namespace ServerManagerTool.Lib
             this.SetValue(AllowSpeedLevelingProperty, sourceProfile.AllowSpeedLeveling);
             this.SetValue(DisableBurrowDecayTimersProperty, sourceProfile.DisableBurrowDecayTimers);
             this.SetValue(ForceGachaUnhappyInCavesProperty, sourceProfile.ForceGachaUnhappyInCaves);
+            this.SetNullableValue(NumGachasPerTribeForPenaltyProperty, sourceProfile.NumGachasPerTribeForPenalty);
+            this.SetNullableValue(GachasOverTribeLimitPenaltyProperty, sourceProfile.GachasOverTribeLimitPenalty);
             this.SetValue(DestroyTamesOverTheSoftTameLimitProperty, sourceProfile.DestroyTamesOverTheSoftTameLimit);
             this.SetValue(MaxTamedDinos_SoftTameLimitProperty, sourceProfile.MaxTamedDinos_SoftTameLimit);
             this.SetValue(MaxTamedDinos_SoftTameLimit_CountdownForDeletionDurationProperty, sourceProfile.MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration);
@@ -6711,6 +6810,7 @@ namespace ServerManagerTool.Lib
 
             this.SetValue(MaxHexagonsPerCharacterProperty, sourceProfile.MaxHexagonsPerCharacter);
             this.SetValue(DisableHexagonStoreProperty, sourceProfile.DisableHexagonStore);
+            this.SetValue(DisableHexagonSpendingProperty, sourceProfile.DisableHexagonSpending);
             this.SetValue(HexStoreAllowOnlyEngramTradeOptionProperty, sourceProfile.HexStoreAllowOnlyEngramTradeOption);
             this.SetValue(HexagonRewardMultiplierProperty, sourceProfile.HexagonRewardMultiplier);
             this.SetValue(HexagonCostMultiplierProperty, sourceProfile.HexagonCostMultiplier);
@@ -6751,6 +6851,8 @@ namespace ServerManagerTool.Lib
             this.SetValue(MaxTrainCarsProperty, sourceProfile.MaxTrainCars);
             this.SetValue(WorldBossKingKaijuSpawnTimeProperty, sourceProfile.WorldBossKingKaijuSpawnTime);
             this.SetValue(ValgueroMemorialEntriesProperty, sourceProfile.ValgueroMemorialEntries);
+            this.SetValue(ElementalIslandShutdownFrequencyMultiplierProperty, sourceProfile.ElementalIslandShutdownFrequencyMultiplier);
+            this.SetValue(ElementalIslandShutdownDurationMultiplierProperty, sourceProfile.ElementalIslandShutdownDurationMultiplier);
         }
 
         private void SyncServerDetails(ServerProfile sourceProfile)
@@ -6842,6 +6944,10 @@ namespace ServerManagerTool.Lib
             this.SetValue(WirelessCraftingRangeOverrideProperty, sourceProfile.WirelessCraftingRangeOverride);
             this.SetNullableValue(LimitGeneratorsNumProperty, sourceProfile.LimitGeneratorsNum);
             this.SetNullableValue(LimitGeneratorsRangeProperty, sourceProfile.LimitGeneratorsRange);
+            this.SetNullableValue(LimitReplicatorsPerSaddleProperty, sourceProfile.LimitReplicatorsPerSaddle);
+            this.SetNullableValue(LimitCloningChambersInTribeNumProperty, sourceProfile.LimitCloningChambersInTribeNum);
+            this.SetNullableValue(LimitCloningChambersInRangeNumProperty, sourceProfile.LimitCloningChambersInRangeNum);
+            this.SetNullableValue(LimitCloningChambersRangeProperty, sourceProfile.LimitCloningChambersRange);
         }
 
         private void SyncSupplyCrateOverridesSection(ServerProfile sourceProfile)

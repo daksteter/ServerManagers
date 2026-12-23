@@ -1492,7 +1492,7 @@ Wildcard hasn't documented this option.</sys:String>
 
     <sys:String x:Key="ServerSettings_HexagonsLabel">Hexagons</sys:String>
     <sys:String x:Key="ServerSettings_DisableHexagonStoreLabel">Disable Hexagon Store</sys:String>
-    <sys:String x:Key="ServerSettings_DisableHexagonStoreTooltip">If enabled, the hexagon store will be disabled.</sys:String>
+    <sys:String x:Key="ServerSettings_DisableHexagonStoreTooltip">If enabled, the hexagon store will be disabled (bDisableHexagonStore).</sys:String>
     <sys:String x:Key="ServerSettings_HexStoreAllowOnlyEngramTradeOptionLabel">Allow Only Engram Points Trade</sys:String>
     <sys:String x:Key="ServerSettings_HexStoreAllowOnlyEngramTradeOptionTooltip">If enabled, only engram points can be sold on the Hexagon store.</sys:String>
     <sys:String x:Key="ServerSettings_MaxHexagonsPerCharacterLabel">Max Hexagons per Character</sys:String>
@@ -4903,4 +4903,26 @@ Wildcard hasn't documented this option.</sys:String>
     <sys:String x:Key="ServerSettings_LimitGeneratorsNumTooltip">How many generators can be built within the generator range. Unchecked uses the server default; official servers use 3 (LimitGeneratorsNum).</sys:String>
     <sys:String x:Key="ServerSettings_LimitGeneratorsRangeLabel">Generator range</sys:String>
     <sys:String x:Key="ServerSettings_LimitGeneratorsRangeTooltip">Radius, in Unreal units, that the generator limit applies to. Unchecked uses the server default; official servers use 15000 (LimitGeneratorsRange).</sys:String>
+
+    <!-- Settings added in ASA v97 to v104.5 (Gacha, Tek Replicator and Tek Cloning Chamber limits, hexagon spending, Dragontopia) -->
+    <sys:String x:Key="ServerSettings_DisableHexagonSpendingLabel">Disable hexagon spending</sys:String>
+    <sys:String x:Key="ServerSettings_DisableHexagonSpendingTooltip">Hexagons can't be spent and the Hexagon Store can't be opened; official Dragontopia servers use it (-DisableHexagonStore, added in v101.16). "Disable Hexagon Store" is the older Game.ini setting (bDisableHexagonStore).</sys:String>
+    <sys:String x:Key="ServerSettings_ElementalIslandShutdownFrequencyMultiplierLabel">Elemental Island time between shutdowns</sys:String>
+    <sys:String x:Key="ServerSettings_ElementalIslandShutdownFrequencyMultiplierTooltip">Scales the time between the Elemental Island's shutdowns on Dragontopia: 1 is every 3 in-game days (the official setting), 1.66667 every 5 days (as before v104.5), and 0 keeps the island shut down, and safe, all the time (ElementalIslandShutdownFrequencyMultiplier).</sys:String>
+    <sys:String x:Key="ServerSettings_ElementalIslandShutdownDurationMultiplierLabel">Elemental Island shutdown length</sys:String>
+    <sys:String x:Key="ServerSettings_ElementalIslandShutdownDurationMultiplierTooltip">Scales how long each Elemental Island shutdown lasts on Dragontopia: 2 doubles it, and 0 keeps the island charged all the time. 1 is the official setting (ElementalIslandShutdownDurationMultiplier).</sys:String>
+    <sys:String x:Key="ServerSettings_GachaLimitLabel">Gacha limit</sys:String>
+    <sys:String x:Key="ServerSettings_NumGachasPerTribeForPenaltyLabel">Gachas per tribe before the penalty</sys:String>
+    <sys:String x:Key="ServerSettings_NumGachasPerTribeForPenaltyTooltip">Tribes with more deployed Gachas than this get a longer Gacha feeding interval; -1 turns the limit off. Unchecked uses the server default; official servers use 100 (NumGachasPerTribeForPenalty).</sys:String>
+    <sys:String x:Key="ServerSettings_GachasOverTribeLimitPenaltyLabel">Feeding interval penalty</sys:String>
+    <sys:String x:Key="ServerSettings_GachasOverTribeLimitPenaltyTooltip">The Gacha feeding interval penalty for tribes over the Gacha limit. Unchecked uses the server default; official servers use 3 (GachasOverTribeLimitPenalty).</sys:String>
+    <sys:String x:Key="ServerSettings_ReplicatorsAndCloningChambersLabel">Tek Replicators and Tek Cloning Chambers</sys:String>
+    <sys:String x:Key="ServerSettings_LimitReplicatorsPerSaddleLabel">Tek Replicators per platform saddle</sys:String>
+    <sys:String x:Key="ServerSettings_LimitReplicatorsPerSaddleTooltip">How many Tek Replicators can be placed on each platform saddle; 0 allows none and -1 any number. Unchecked uses the server default; official servers use 1 (LimitReplicatorsPerSaddle).</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersInTribeNumLabel">Tek Cloning Chambers per tribe</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersInTribeNumTooltip">How many Tek Cloning Chambers a tribe can have deployed; -1 allows any number. Unchecked uses the server default; official servers use 50 (LimitCloningChambersInTribeNum).</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersInRangeNumLabel">Tek Cloning Chambers in range</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersInRangeNumTooltip">How many Tek Cloning Chambers a tribe can have within the cloning chamber range; 0 allows none and -1 any number. Unchecked uses the server default; official servers use 10 (LimitCloningChambersInRangeNum).</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersRangeLabel">Tek Cloning Chamber range</sys:String>
+    <sys:String x:Key="ServerSettings_LimitCloningChambersRangeTooltip">Radius, in Unreal units, that the cloning chamber limit applies to. Unchecked uses the server default; official servers use 10000 (LimitCloningChambersRange).</sys:String>
 </Globalization:GlobalizationResourceDictionary>
