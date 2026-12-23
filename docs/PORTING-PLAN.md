@@ -87,8 +87,9 @@ Ordered so each milestone leaves the app runnable. Tick boxes as commits land.
         `-SecureSendArKPayload`, `-UseSecureSpawnRules`, `-epiconly`, `-PublicIPForEpic`, `-UseVivox`,
         `-newsaveformat`. Kept because the binary has them: `-log`, `-nosteamclient`, `-game`, `-server`,
         `-MinimumTimeBetweenInventoryRetrieval`, `-webalarm`, `-UseDynamicConfig`, `-ActiveEvent`, `-usestore`,
-        `-d3d10`, `-sm4`, `-lowmemory`, `-NoHangDetection`, `-StasisKeepControllers`, `-UseItemDupeCheck`,
-        cluster options, `-servergamelog*`, `-exclusivejoin`, `-NoDinos`, `-imprintlimit`, `-culture`, etc.
+        `-NoHangDetection`, `-StasisKeepControllers`, `-UseItemDupeCheck`, cluster options, `-servergamelog*`,
+        `-exclusivejoin`, `-NoDinos`, `-imprintlimit`, `-culture`, etc. (`-d3d10`, `-sm4` and `-lowmemory` were
+        kept by mistake, matched inside longer strings; removed in M7 with `-insecure`.)
         Re-run the check after big server updates (scratchpad script `exe_options.py`; could become a test).
   - [x] Their profile properties, reset/sync lines and hidden controls were deleted in M3 (old profiles still
         load; unknown keys are ignored).
@@ -445,10 +446,14 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
   - Found: two Game.ini keys the manager writes aren't read from Game.ini. `AdjustableMutagenSpawnDelayMultiplier`
     is a game-mode property without the config flag, and `PreventBreedingForClassNames` is a game-state property
     without it; neither is read by name (no UTF-16 literal). Not changed yet.
-  - Found: launch options the manager can write that aren't in the exe: `-d3d10`, `-sm4`, `-lowmemory` and
-    `-insecure` (UE4 and Steam options, still in the UI). GameUserSettings keys with no literal in the exe: the
-    `[Ragnarok]` section's five, `MaxTrainCars` and `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them
-    (the game content is compressed, so not searched). Not changed yet.
+  - Removed: Disable VAC, Force DirectX 10, Force Shader Model 4 and Force Low Memory (Administration > Server
+    Options). Their `-insecure`, `-d3d10`, `-sm4` and `-lowmemory` aren't in the exe; only longer strings contain
+    them (`d3d10warp.dll`, `SM4_REMOVED`, `gc.LowMemory.*`, a websocket error message). The profile properties,
+    reset and sync lines and their strings in every language are gone, and the group's other options now fill two
+    even columns. Profiles saved with them still load (unit test; unknown keys are ignored).
+  - Found: GameUserSettings keys with no literal in the exe: the `[Ragnarok]` section's five, `MaxTrainCars` and
+    `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them (the game content is compressed, so not
+    searched). Not changed yet.
 
 ### M8. Links, text and branding
 

@@ -1066,8 +1066,6 @@
     <sys:String x:Key="ServerSettings_CultureLabel">Язык сервера</sys:String>
     <sys:String x:Key="ServerSettings_CultureTooltip">Переопределяет язык вывода сервера. Это не отменяет язык клиента.</sys:String>
     <sys:String x:Key="ServerSettings_CustomLiveTuningUrlTooltip">URL-адрес пользовательской конфигурации динамической настройки, которую нужно использовать.</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACLabel">Отключить ValveAntiCheat систему (VAC)</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACTooltip">Если этот параметр включен, система античит Valve будет отключена. Пожалуйста, используйте это с осторожностью!</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeLabel">Вкл. BattlEye Анти-Чит Систему</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeTooltip">Если опция включена, BattlEye Анти-Чит Система будет включена.</sys:String>
     <sys:String x:Key="ServerSettings_OutputServerLogLabel">Вывод журнала сервера на консоль сервера</sys:String>
@@ -1078,12 +1076,6 @@
     <sys:String x:Key="ServerSettings_UseCacheTooltip">Если включено, ~ 70% более быстрая скорость загрузки. Первый и второй раз, когда вы начинаете игру, будут все еще медленными, но в третий раз вперед будет быстро.</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatLabel">Использовать старый формат Сохранения</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatTooltip">Если включено, будет использоваться старый формат сохранения. Новые сохранения не сохраняются в старый формат.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Label">Использовать DirectX 10</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Tooltip">Если включено, игра вынуждена использовать DirectX 10 вместо DirectX 11.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Label">Использовать Shader Model 4</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Tooltip">Если включено, игра вынуждена использовать Shader Model 4 вместо Shader Model 5.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryLabel">Использовать Low Memory</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryTooltip">Если включено, уменьшает графические и звуковые эффекты, чтобы сэкономить около 800 МБ ОЗУ, что, вероятно, позволит игрокам 4 ГБ RAM пройти мимо экранов с бесконечной загрузкой.</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersLabel">Stasis Keep Controllers</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersTooltip">Если это разрешено, сервер может получить производительность, сохранив AI в памяти о статусных существах. ПРИМЕЧАНИЕ: На вашем сервере должно быть много ОЗУ, иначе ваш сервер будет страдать с большими издержками памяти.</sys:String>
     <sys:String x:Key="ServerSettings_UseNoHangDetectionLabel">Нет Hang Detection</sys:String>

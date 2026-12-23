@@ -24,6 +24,13 @@ Changes before the fork are in the original project's history.
   - **Structures > Tek Replicators and Tek Cloning Chambers:** Tek Replicators per platform saddle, and Tek Cloning
     Chambers per tribe and within a range (v97). Each has a check box; when it's ticked, -1 means no limit.
 
+### Removed
+
+- **Administration > Server Options:** **Disable Valve Anti-Cheat System (VAC)**, **Force DirectX 10**, **Force
+  Shader Model 4** and **Force Low Memory**. They added `-insecure`, `-d3d10`, `-sm4` and `-lowmemory` to the
+  server's command line, ARK: Survival Evolved options the ASA server doesn't read. The group's other options moved
+  up to fill the space.
+
 ## [1.3.1] - 2026-12-11
 
 ### Changed

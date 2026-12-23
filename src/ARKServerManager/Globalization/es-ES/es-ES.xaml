@@ -856,8 +856,6 @@
     <sys:String x:Key="ServerSettings_UseBanListTooltip">Si es activado, se usará la URL con lista de bloqueos especificada.</sys:String>
     <sys:String x:Key="ServerSettings_BanListTooltip">La URL de la lista de bloqueos a usar.</sys:String>
     <sys:String x:Key="ServerSettings_ResetBanlistTooltip">Reiniciar las propiedades de la lista de bloqueos a sus valores predeterminados.</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACLabel">Desactivar Sistema Anti-Trampas de Valve (VAC)</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACTooltip">Si es activado, el sistema anti trampas de Valve será desactivado. ¡Por favor, usa esto con cautela!</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeLabel">Activar sistema anti-trampas BattleEye</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeTooltip">Si es activado, el sistema anti-trampas de BattleEye será activado.</sys:String>
     <sys:String x:Key="ServerSettings_UseAllAvailableCoresLabel">Usar todos los núcleos disponibles</sys:String>
@@ -866,12 +864,6 @@
     <sys:String x:Key="ServerSettings_UseCacheTooltip">Si es activado, se consige una mejora en la velocida de carga de ~70%. La primera y segunda vez que inicies el servidor seguirá siendo algo lento, pero a partir de la tercera será más rápido.</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatLabel">Usar formato de guardado antiguo</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatTooltip">Si es activado, se usará el formato de guardado antiguo. Los guardados nuevos no son compatibles con versiones anteriores.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Label">Forzar DirectX 10</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Tooltip">Si es activado, el juego es forzado a usar las librerías DirectX 10 en lugar de las DirectX 11.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Label">Forzar Shader Model 4</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Tooltip">Si es activado, el juego es forzado a usar el Shader Model 4 en lugar del Shader Model 5.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryLabel">Forzar baja memoria</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryTooltip">Si es activado, reduce los efectos gráficos y de audio para ahorrar alrededor de 800MB de RAM, lo que ayuda que jugadores con 4GB de RAM puedan pasar interminables pantallas de carga.</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersLabel">Controladores de mantenimiento de estasis</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersTooltip">Si es activado, el servidor puede ganar renradimiento al mantener la IA de estasis de criaturas en memoria. NOTA: tu servidor deberá tener una gran cantidad de RAM o sufrirá con un gran gasto de memoria.</sys:String>
     <sys:String x:Key="ServerSettings_UseNoHangDetectionLabel">Evitar detección de caídas</sys:String>

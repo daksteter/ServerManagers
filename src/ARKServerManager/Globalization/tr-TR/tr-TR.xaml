@@ -1090,8 +1090,6 @@
     <sys:String x:Key="ServerSettings_CultureLabel">Sunucu Dil</sys:String>
     <sys:String x:Key="ServerSettings_CultureTooltip">Sunucu çıktı dilini geçersiz kılar. Müşteri dilini geçersiz kılmaz.</sys:String>
     <sys:String x:Key="ServerSettings_CustomLiveTuningUrlTooltip">Kullanılacak özel canlı ayarlama yapılandırma URL'si.</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACLabel">Valve Anti-Cheat Sistemini Devre Dışı Bırak</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACTooltip">Etkinleştirildiğinde, Valve hile tespit sistemi devre dışı bırakılır. Lütfen dikkatli kullanın!</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeLabel">BattlEye Anti-Cheat Sistemini Etkinleştir</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeTooltip">Etkinleştirildiğinde, BattlEye Anti-Cheat Sistemi etkinleştirilir.</sys:String>
     <sys:String x:Key="ServerSettings_OutputServerLogLabel">Sunucu Günlüğünü Sunucu Konsoluna Aktar</sys:String>
@@ -1102,12 +1100,6 @@
     <sys:String x:Key="ServerSettings_UseCacheTooltip">Etkinleştirildiğinde, ~%70 daha hızlı yükleme hızı seçeneği. Oyunu ilk ve ikinci kez başlattığınızda hala yavaş olacak, ancak üçüncü kez başlatmada hızlı olacaktır.</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatLabel">Eski Kaydetme Formatını Kullan</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatTooltip">Etkinleştirildiğinde, eski kaydetme formatı kullanılır. Yeni kayıtlar geriye dönük uyumlu değildir.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Label">DirectX 10'u Zorla</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Tooltip">Etkinleştirildiğinde, oyunun DirectX 10'u kullanması zorlanır, DirectX 11 yerine.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Label">Shader Model 4'ü Zorla</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Tooltip">Etkinleştirildiğinde, oyunun Shader Model 4'ü kullanması zorlanır, Shader Model 5 yerine.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryLabel">Düşük Belleği Zorla</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryTooltip">Etkinleştirildiğinde, yaklaşık 800 MB RAM tasarrufu için grafik ve ses efektlerini azaltır, muhtemelen 4 GB RAM oyuncularının sonsuz yükleme ekranlarını aşmalarını sağlar.</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersLabel">Stasis Kontrolcülerini Sakla</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersTooltip">Etkinleştirildiğinde, sunucu, istirahat halindeki yaratıkların belleğinde AI'leri saklayarak performans kazanabilir. NOT: Sunucunuzun büyük bir bellek kullanımı yoksa büyük bir bellek yükü nedeniyle sunucunuz sorun yaşayabilir.</sys:String>
     <sys:String x:Key="ServerSettings_UseNoHangDetectionLabel">Mesh Hile Algılamayı Kapat</sys:String>

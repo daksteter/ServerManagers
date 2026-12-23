@@ -525,14 +525,6 @@ namespace ServerManagerTool.Lib
             set { SetValue(MOTDIntervalProperty, value); }
         }
 
-        public static readonly DependencyProperty DisableValveAntiCheatSystemProperty = DependencyProperty.Register(nameof(DisableValveAntiCheatSystem), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
-        [DataMember]
-        public bool DisableValveAntiCheatSystem
-        {
-            get { return (bool)GetValue(DisableValveAntiCheatSystemProperty); }
-            set { SetValue(DisableValveAntiCheatSystemProperty, value); }
-        }
-
         public static readonly DependencyProperty UseBattlEyeProperty = DependencyProperty.Register(nameof(UseBattlEye), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
         [DataMember]
         public bool UseBattlEye
@@ -611,30 +603,6 @@ namespace ServerManagerTool.Lib
         {
             get { return (bool)GetValue(TribeLogDestroyedEnemyStructuresProperty); }
             set { SetValue(TribeLogDestroyedEnemyStructuresProperty, value); }
-        }
-
-        public static readonly DependencyProperty ForceDirectX10Property = DependencyProperty.Register(nameof(ForceDirectX10), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
-        [DataMember]
-        public bool ForceDirectX10
-        {
-            get { return (bool)GetValue(ForceDirectX10Property); }
-            set { SetValue(ForceDirectX10Property, value); }
-        }
-
-        public static readonly DependencyProperty ForceShaderModel4Property = DependencyProperty.Register(nameof(ForceShaderModel4), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
-        [DataMember]
-        public bool ForceShaderModel4
-        {
-            get { return (bool)GetValue(ForceShaderModel4Property); }
-            set { SetValue(ForceShaderModel4Property, value); }
-        }
-
-        public static readonly DependencyProperty ForceLowMemoryProperty = DependencyProperty.Register(nameof(ForceLowMemory), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
-        [DataMember]
-        public bool ForceLowMemory
-        {
-            get { return (bool)GetValue(ForceLowMemoryProperty); }
-            set { SetValue(ForceLowMemoryProperty, value); }
         }
 
         public static readonly DependencyProperty StasisKeepControllersProperty = DependencyProperty.Register(nameof(StasisKeepControllers), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
@@ -4500,11 +4468,6 @@ namespace ServerManagerTool.Lib
                 serverArgs.Append(" -NoBattlEye");
             }
 
-            if (this.DisableValveAntiCheatSystem)
-            {
-                serverArgs.Append(" -insecure");
-            }
-
             if (this.ForceRespawnDinos)
             {
                 serverArgs.Append(" -forcerespawndinos");
@@ -4528,21 +4491,6 @@ namespace ServerManagerTool.Lib
             if (this.NotifyAdminCommandsInChat)
             {
                 serverArgs.Append(" -NotifyAdminCommandsInChat");
-            }
-
-            if (this.ForceDirectX10)
-            {
-                serverArgs.Append(" -d3d10");
-            }
-
-            if (this.ForceShaderModel4)
-            {
-                serverArgs.Append(" -sm4");
-            }
-
-            if (this.ForceLowMemory)
-            {
-                serverArgs.Append(" -lowmemory");
             }
 
             if (this.StasisKeepControllers)
@@ -5589,7 +5537,6 @@ namespace ServerManagerTool.Lib
         public void ResetServerOptions()
         {
             this.ClearValue(CultureProperty);
-            this.ClearValue(DisableValveAntiCheatSystemProperty);
             this.ClearValue(UseBattlEyeProperty);
 
             this.ClearValue(ForceRespawnDinosProperty);
@@ -5597,9 +5544,6 @@ namespace ServerManagerTool.Lib
             this.ClearValue(ServerAutoForceRespawnWildDinosIntervalProperty);
             this.ClearValue(EnableServerAdminLogsProperty);
             this.ClearValue(MaxTribeLogsProperty);
-            this.ClearValue(ForceDirectX10Property);
-            this.ClearValue(ForceShaderModel4Property);
-            this.ClearValue(ForceLowMemoryProperty);
             this.ClearValue(UseNoHangDetectionProperty);
             this.ClearValue(NoUnderMeshCheckingProperty);
             this.ClearValue(NoUnderMeshKillingProperty);
@@ -6331,7 +6275,6 @@ namespace ServerManagerTool.Lib
             this.SetValue(CustomDynamicConfigUrlProperty, sourceProfile.CustomDynamicConfigUrl);
             this.SetValue(EnableCustomLiveTuningUrlProperty, sourceProfile.EnableCustomLiveTuningUrl);
             this.SetValue(CustomLiveTuningUrlProperty, sourceProfile.CustomLiveTuningUrl);
-            this.SetValue(DisableValveAntiCheatSystemProperty, sourceProfile.DisableValveAntiCheatSystem);
             this.SetValue(UseBattlEyeProperty, sourceProfile.UseBattlEye);
             this.SetValue(UseNoHangDetectionProperty, sourceProfile.UseNoHangDetection);
             this.SetValue(NoDinosProperty, sourceProfile.NoDinos);
@@ -6341,9 +6284,6 @@ namespace ServerManagerTool.Lib
             this.SetValue(ForceRespawnDinosProperty, sourceProfile.ForceRespawnDinos);
             this.SetValue(EnableServerAutoForceRespawnWildDinosIntervalProperty, sourceProfile.EnableServerAutoForceRespawnWildDinosInterval);
             this.SetValue(ServerAutoForceRespawnWildDinosIntervalProperty, sourceProfile.ServerAutoForceRespawnWildDinosInterval);
-            this.SetValue(ForceDirectX10Property, sourceProfile.ForceDirectX10);
-            this.SetValue(ForceShaderModel4Property, sourceProfile.ForceShaderModel4);
-            this.SetValue(ForceLowMemoryProperty, sourceProfile.ForceLowMemory);
             this.SetValue(StasisKeepControllersProperty, sourceProfile.StasisKeepControllers);
             this.SetValue(ServerPlatformPCProperty, sourceProfile.ServerPlatformPC);
             this.SetValue(ServerPlatformXboxProperty, sourceProfile.ServerPlatformXbox);

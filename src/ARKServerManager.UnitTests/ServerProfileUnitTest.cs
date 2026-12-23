@@ -233,6 +233,42 @@ namespace ServerManagerTool.UnitTests
             Assert.Contains(" -DisableHexagonStore", profile.GetServerArgs());
         }
 
+        [TestMethod]
+        public void LoadFromProfileFile_RemovedLaunchOptions_StillLoadsAndDoesNotPassThem()
+        {
+            // Disable VAC, Force DirectX 10, Force Shader Model 4 and Force low memory were removed: the ASA server
+            // doesn't read -insecure, -d3d10, -sm4 or -lowmemory. A profile saved with them ticked still loads.
+            var dir = NewTempDir();
+            try
+            {
+                var file = Path.Combine(dir, "Old" + Config.Default.ProfileExtension);
+                File.WriteAllText(file, """
+                    {
+                      "ProfileName": "Old profile",
+                      "InstallDirectory": "C:\\ASA\\Server1",
+                      "ServerMap": "TheIsland_WP",
+                      "UseBattlEye": true,
+                      "DisableValveAntiCheatSystem": true,
+                      "ForceDirectX10": true,
+                      "ForceShaderModel4": true,
+                      "ForceLowMemory": true
+                    }
+                    """);
+
+                var profile = ServerProfile.LoadFromProfileFileBasic(file, null);
+
+                Assert.IsNotNull(profile);
+                var args = profile.GetServerArgs();
+                Assert.DoesNotContain("-NoBattlEye", args, "the profile's own settings were read");
+                foreach (var option in new[] { " -insecure", " -d3d10", " -sm4", " -lowmemory" })
+                    Assert.DoesNotContain(option, args);
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
         #endregion
 
         #region Config files

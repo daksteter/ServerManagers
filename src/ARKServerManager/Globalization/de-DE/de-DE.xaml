@@ -951,8 +951,6 @@
     <sys:String x:Key="ServerSettings_UseBanListTooltip">Wenn aktiviert, wird die Sperrliste der angegebene URL verwendet.</sys:String>
     <sys:String x:Key="ServerSettings_BanListTooltip">Die URL der zu verwendenden Sperrliste.</sys:String>
     <sys:String x:Key="ServerSettings_ResetBanlistTooltip">Setzen Sie die Eigenschaften der Sperrliste auf die Standardeinstellungen zurück.</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACLabel">Deaktiviere Valve-Anti-Cheat System (VAC).</sys:String>
-    <sys:String x:Key="ServerSettings_DisableVACTooltip">Wenn aktiviert, wird das Valve-Anti-Cheat System deaktiviert. Bitte verwende es mit Vorsicht!</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeLabel">Aktiviere das BattlEye Anti-Cheat System</sys:String>
     <sys:String x:Key="ServerSettings_UseBattlEyeTooltip">Wenn aktiviert, wird das BattlEye Anti-Cheat System aktiviert.</sys:String>
     <sys:String x:Key="ServerSettings_UseAllAvailableCoresLabel">Verwenden Sie alle verfügbaren Kerne</sys:String>
@@ -961,12 +959,6 @@
     <sys:String x:Key="ServerSettings_UseCacheTooltip">Wenn aktiviert, ~ 70% schnellere Ladegeschwindigkeitsoption. Das erste und zweite Mal, wenn Sie das Spiel starten, ist immer noch langsam, aber das dritte Mal danach ist schnell.</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatLabel">Verwende das alte Speicherformat</sys:String>
     <sys:String x:Key="ServerSettings_UseOldSaveFormatTooltip">Wenn aktiviert, wird das alte Sicherungsformat verwendet. Neue Speicherungen sind nicht abwärtskompatibel.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Label">DirectX 10 erzwingen</sys:String>
-    <sys:String x:Key="ServerSettings_ForceDirectX10Tooltip">Wenn aktiviert, muss das Spiel DirectX 10 anstelle von DirectX 11 verwenden.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Label">Erzwinge Shader Model 4</sys:String>
-    <sys:String x:Key="ServerSettings_ForceShaderModel4Tooltip">Wenn aktiviert, muss das Spiel Shader Model 4 anstelle von Shader Model 5 verwenden.</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryLabel">Erzwinge reduzierten Speicher</sys:String>
-    <sys:String x:Key="ServerSettings_ForceLowMemoryTooltip">Wenn aktiviert, werden Grafik- und Audioeffekte reduziert, um etwa 800 MB RAM zu sparen. Dadurch können 4GB RAM Spieler wahrscheinlich an unendlichen Ladebildschirmen vorbeikommen.</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersLabel">Statischer KI Kontroller</sys:String>
     <sys:String x:Key="ServerSettings_StasisKeepControllersTooltip">Wenn aktiviert, kann der Server an Leistung gewinnen, indem die KI im Speicher statisierter Kreaturen gespeichert werden. HINWEIS: Dein Server muss über viel RAM verfügen, da Dein Server sonst unter einem hohen Speicheraufwand leidet.</sys:String>
     <sys:String x:Key="ServerSettings_UseNoHangDetectionLabel">Keine Aufhängerkennung</sys:String>
