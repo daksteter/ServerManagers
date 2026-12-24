@@ -4,7 +4,7 @@ Turning Bletch1971's ARK Server Manager (ARK: Survival Evolved, "ASE") into a ma
 **ARK: Survival Ascended ("ASA")**, keeping C# / WPF on the latest .NET.
 
 - **Where it stands:** the port is finished and released. Every milestone and checklist item below is done; what's
-  left is under [Open items](#open-items). Last reviewed December 23, 2026, at version 1.4.0, against ASA server
+  left is under [Open items](#open-items). Last reviewed December 23, 2026, at version 1.5.0, against ASA server
   build 27616813 (version 104.11).
 - **Branch:** `main` on a public GitHub fork of Bletch's repo (`origin`), started from his `dotnet-8-update` branch
   (`0c409f08`). Releases come from `v*` tags; see [Releases](#releases).
@@ -48,6 +48,7 @@ Details are in `CHANGELOG.md`; how to publish one is in the README ("Publishing 
 | 1.3.0 | 2026-12-11 | Dragontopia map and game data |
 | 1.3.1 | 2026-12-11 | Update check while the app runs, tray notification |
 | 1.4.0 | 2026-12-23 | Server options from the v97–v104.5 updates; four launch options ASA doesn't read removed |
+| 1.5.0 | 2026-12-23 | The six options the wiki lists for ASA that were missing, cheat teleport locations among them |
 
 ### Open items
 
@@ -64,7 +65,7 @@ Nothing here blocks a release.
     `MaxTrainCars` and `WorldBossKingKaijuSpawnTime` (both on the wiki for ASA). A map's blueprints may read them.
 - **Settings the server reads that the manager doesn't offer** (M7): 80 Game.ini keys that aren't on the wiki. Each
   needs a test on a server to find out what it does.
-- **To try on a real server:** the six options added after 1.4.0 (M7), above all whether
+- **To try on a real server:** the six options added in 1.5.0 (M7), above all whether
   `AutoRestartIntervalSeconds` starts the server again (the wiki says it only shuts down).
 - **To verify:** that ASA reads the admin whitelist from `AllowedCheaterAccountIDs.txt` (see the facts below), and
   that `saveworld` on a large world answers only once the save is done.
@@ -447,7 +448,7 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
   - Game.ini: photo mode (2), tribe tower bonus, Valguero memorial names (Rules); `bAllowSpeedLeveling` (Dinos);
     Tek wireless crafting (5), generator limits (2, nullable) (Structures).
   - Not added: vendor/debug options (`-EnableSteelShield`, `-NitradoQueryPort`, `-NoAI`, `-NoDinosExcept*`, thread
-    flags). `UseCharacterTracker` and `CheatTeleportLocations` were left out here too, and added after 1.4.0 (below).
+    flags). `UseCharacterTracker` and `CheatTeleportLocations` were left out here too, and added in 1.5.0 (below).
 - [x] Fix: profile sync copied `ClusterDirOverride` even with cluster sync off (duplicate line outside the `if`).
 - [x] Profile sync and section resets include the new settings; removed settings are gone from both.
 - Note: new strings are en-US only (other languages fall back to English).
@@ -512,7 +513,7 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
     `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them (the game content is compressed, so not
     searched). Not changed; see Open items.
 
-- [x] After 1.4.0: the six options the wiki lists for ASA that the manager didn't offer. All are in the exe of build
+- [x] In 1.5.0: the six options the wiki lists for ASA that the manager didn't offer. All are in the exe of build
       27616813: the GameUserSettings keys and launch options as UTF-16 literals, `CheatTeleportLocations` as a config
       property (an array of `CheatTeleportLocation` structs, `TeleportName` and `TeleportLocation`).
   - GameUserSettings (Administration > Server Options): `UseCharacterTracker` (default off),

@@ -9,6 +9,8 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
 ### Added
 
 - **Six more server options** that the ARK wiki lists for ASA. All are off or at the server's default until you change
