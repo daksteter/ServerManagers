@@ -3,11 +3,16 @@
 Turning Bletch1971's ARK Server Manager (ARK: Survival Evolved, "ASE") into a manager for
 **ARK: Survival Ascended ("ASA")**, keeping C# / WPF on the latest .NET.
 
-- **Branch:** `main` on a public GitHub fork of Bletch's repo (`origin`); releases come from `v*` tags (1.1.0, 1.2.0, 1.2.1, 1.2.2, 1.3.0, 1.3.1, then 1.4.0), and the self-updater is removed.
-- **Upstream:** `upstream` = Bletch1971/ServerManagers. `master` there holds release binaries only;
+- **Where it stands:** the port is finished and released. Every milestone and checklist item below is done; what's
+  left is under [Open items](#open-items). Last reviewed December 23, 2026, at version 1.4.0, against ASA server
+  build 27616813 (version 104.11).
+- **Branch:** `main` on a public GitHub fork of Bletch's repo (`origin`), started from his `dotnet-8-update` branch
+  (`0c409f08`). Releases come from `v*` tags; see [Releases](#releases).
+- **Upstream:** `upstream` = Bletch1971/ServerManagers. `master` there holds release binaries and the license;
   source lives on `source` / `dotnet-8-update`. It's MIT-licensed since November 2026 (Bletch merged the
   license pull request, #34); see the release checklist.
-- **File/line references** below are as of commit `f273acaf` and will drift; search by symbol name.
+- **Reading the milestones:** each item describes the code when it was done. Later items changed or removed some of
+  what earlier ones mention; search by symbol name.
 
 ---
 
@@ -17,8 +22,9 @@ Turning Bletch1971's ARK Server Manager (ARK: Survival Evolved, "ASE") into a ma
 |---|---|---|
 | 1. Detach from upstream services, rebrand | Done | `5e2a0e75`, `995c49d1` |
 | 2. .NET Framework 4.6.2 → .NET 11, latest packages | Done | `e52b007f`, `6c59861b`, `c80cb7ba`, `f273acaf` |
-| 3. ASA support | M1–M8 done (M6: game data rebuilt; some engram data still missing) | `d554cb0a` plan; `dc58a01b`, `eedbd86a` M1; `0c1aef4d` maps; `ea7753e0`, `d91502ba` M3; `a6d0e38e` M2; `f4e015a2` M5; `d8450b5e` M4; `9609a942`; `9670bc09` M7; `6eb52bed` M8; `8ba195d7` M6; `c4dde3e0` player list; `0312f808`, `d08517cd` mod editor; `96da4227` RCON client; message mode |
-| 4. Cleanup / tech debt | Ongoing | |
+| 3. ASA support | Done, M1–M8 (some engram data isn't on the wiki yet) | `d554cb0a` plan; `dc58a01b`, `eedbd86a` M1; `0c1aef4d` maps; `ea7753e0`, `d91502ba` M3; `a6d0e38e` M2; `f4e015a2` M5; `d8450b5e` M4; `9609a942`; `9670bc09` M7; `6eb52bed` M8; `8ba195d7` M6; `c4dde3e0` player list; `0312f808`, `d08517cd` mod editor; `96da4227` RCON client; `04c81275` message mode; `7430b8cd`, `d6586bcd` Dragontopia; `c7d44fac`, `43fcf2de`, `30d91f97` December server options |
+| 4. Cleanup / tech debt | Done | `e18277c3` UiDriver; `80902669`, `8e0c1efb` accessibility; `541f4d97`, `d4c5b3c8` libraries; `393ddee5` stop saves first; `34e15d38` self-updater; `d23a9003` `HttpClient`, warnings, tests |
+| 5. Public release | Done, 1.1.0 on November 22, 2026 | `892e8913` icons; `55f1505d` README; `9826d6b9` GitHub Actions; `0da27c50` license; `1df9b10d` 1.1.0 |
 
 What phases 1–2 changed is in the commit messages. Highlights that affect later work:
 
@@ -28,6 +34,45 @@ What phases 1–2 changed is in the commit messages. Highlights that affect late
 - Settings live in three places that must stay in sync: `Config.settings`, `Config.Designer.cs`, `App.config`.
 - Conan Exiles projects and the upstream web API were removed.
 
+### Releases
+
+Details are in `CHANGELOG.md`; how to publish one is in the README ("Publishing a release"). Before a release, run
+`tools\ServerConfig\config_keys.py` against an updated server to see which config keys are new.
+
+| Version | Date | What |
+|---|---|---|
+| 1.1.0 | 2026-11-22 | First public release, for ASA |
+| 1.2.0 | 2026-11-23 | Update notice at startup |
+| 1.2.1 | 2026-11-25 | Official Save Settings rewritten for ASA |
+| 1.2.2 | 2026-11-28 | Mod IDs with a developer's test suffix |
+| 1.3.0 | 2026-12-11 | Dragontopia map and game data |
+| 1.3.1 | 2026-12-11 | Update check while the app runs, tray notification |
+| 1.4.0 | 2026-12-23 | Server options from the v97–v104.5 updates; four launch options ASA doesn't read removed |
+
+### Open items
+
+Nothing here blocks a release.
+
+- **Waiting on the ARK wiki** (M6): unlock level and points for 49 engrams; Dragontopia's other 30 engrams and 227
+  items; name tags for the new dragons, without which their spawn weights can't be set. Rebuild with
+  `tools\GameData` once they're listed.
+- **Keys the manager writes that the server may not read** (M7), to check in game, then keep or remove:
+  - Game.ini: `AdjustableMutagenSpawnDelayMultiplier` and `PreventBreedingForClassNames` (the wiki lists the second
+    for ASA).
+  - GameUserSettings: the five `[Ragnarok]` keys (`AllowMultipleTamedUnicorns`, `UnicornSpawnInterval`,
+    `EnableVolcano`, `VolcanoInterval`, `VolcanoIntensity`; the wiki has them for ASE, unknown for ASA),
+    `MaxTrainCars` and `WorldBossKingKaijuSpawnTime` (both on the wiki for ASA). A map's blueprints may read them.
+- **Settings the server reads that the manager doesn't offer** (M7):
+  - On the wiki for ASA: `CheatTeleportLocations` (needs a list editor), `UseCharacterTracker`,
+    `UpdateAllowedCheatersInterval`, `AutoRestartIntervalSeconds`, `-ForceDupeLog`, `-DisableDupeLogDeletes`.
+  - Not on the wiki: 80 Game.ini keys. Each needs a test on a server to find out what it does.
+- **To verify:** that ASA reads the admin whitelist from `AllowedCheaterAccountIDs.txt` (see the facts below), and
+  that `saveworld` on a large world answers only once the save is done.
+- **Translations:** new and changed texts are English only, and some translations still say Steam ID (M8).
+- **Optional, for later:** one-click updates (Release checklist, "Updates after release"; decided "not yet" in
+  November 2026); README screenshots of running servers; nullable reference types and splitting the largest files
+  (Phase 4).
+
 ---
 
 ## ASA facts this plan relies on
@@ -36,7 +81,7 @@ What phases 1–2 changed is in the commit messages. Highlights that affect late
 |---|---|---|
 | Server is Steam app **2430930**, exe `ShooterGame\Binaries\Win64\ArkAscendedServer.exe` | Confirmed | ARK wiki: Dedicated server setup |
 | Game port must be passed as `-port=` (`?Port=` is ignored, defaults to 7777) | Confirmed | ARK wiki |
-| Mods: `-mods=<id1>,<id2>` with **CurseForge project IDs**; server downloads/updates them at startup. `ActiveMods`, `-automanagedmods`, `-MapModID`, `-GameModIds`, `-ActiveEvent` are obsolete | Confirmed | ARK wiki: Server configuration |
+| Mods: `-mods=<id1>,<id2>` with **CurseForge project IDs**; server downloads/updates them at startup. `ActiveMods`, `-automanagedmods`, `-MapModID`, `-GameModIds`, `-ActiveEvent` are obsolete (the exe still has `ActiveEvent`, so the app still offers it) | Confirmed | ARK wiki: Server configuration |
 | Crossplay: `-ServerPlatform=PC+XSX+PS5` (or `ALL`); `-crossplay` / `-epiconly` obsolete | Confirmed (values from wiki summary) | ARK wiki |
 | If `?ServerAdminPassword=` is on the command line it must be the **last** `?` option | Confirmed | ARK wiki |
 | Max players: `-WinLiveMaxPlayers=N`; `?MaxPlayers=` is ignored | Strong (forum + guides) | Steam forums, wikily.gg |
@@ -90,7 +135,7 @@ Ordered so each milestone leaves the app runnable. Tick boxes as commits land.
         `-NoHangDetection`, `-StasisKeepControllers`, `-UseItemDupeCheck`, cluster options, `-servergamelog*`,
         `-exclusivejoin`, `-NoDinos`, `-imprintlimit`, `-culture`, etc. (`-d3d10`, `-sm4` and `-lowmemory` were
         kept by mistake, matched inside longer strings; removed in M7 with `-insecure`.)
-        Re-run the check after big server updates (scratchpad script `exe_options.py`; could become a test).
+        `tools\ServerConfig\config_keys.py` (M7) now does this check; re-run it after server updates.
   - [x] Their profile properties, reset/sync lines and hidden controls were deleted in M3 (old profiles still
         load; unknown keys are ignored).
   - [x] Options in the binary that the app didn't offer: `-passivemods`, `-NoWildBabies`,
@@ -112,7 +157,7 @@ Ordered so each milestone leaves the app runnable. Tick boxes as commits land.
       options): starts and is joinable as before; the app shows version 98.9 from the exe.
 - [x] Startup alert text used `{port}` = query port → now the game port.
 - [x] Install via SteamCMD `app_update 2430930` works (anonymous login, ~11.5 GB): test server at
-      `Q:\asmdata\Servers\Server1` (later deleted; the test server is now `Server2`).
+      `Servers\Server1` in the data folder (later deleted; the test server is now `Server2`).
 - [x] ASA has **no `version.txt`**. The server exe's version resource has an `ArkVersion` entry (`98.9`),
       plus `ProductVersion` `5.8.3-841389+++ARK1+Rel-1.97`. `ServerApp.GetServerVersion(installDirectory)`
       reads `ArkVersion` via `GetFileVersionInfo`/`VerQueryValue` (`VersionUtils.GetVersionResourceString`;
@@ -120,7 +165,7 @@ Ordered so each milestone leaves the app runnable. Tick boxes as commits land.
       when a profile is loaded, so the version shows before the server has ever run. Update detection was
       already based on file times, not the version. `Config.VersionFile` was removed in M3.
 - [x] Branch handling: nothing ASA-specific (Steam beta branches and passwords work the same way).
-- [x] **Test:** installed a fresh ASA server through the app (`Q:\asmdata\Servers\Server2`) and started it:
+- [x] **Test:** installed a fresh ASA server through the app (`Servers\Server2`) and started it:
       `RunServer.cmd` is correct, the server starts in ~1 minute (game port 7777/UDP, RCON 32330/TCP),
       session name and RCON settings come through from `GameUserSettings.ini`, and the app detects the
       process. Status stayed "Initializing" until M2 (A2S).
@@ -229,6 +274,10 @@ Decision: **plain CurseForge IDs** (no CurseForge API for now).
       was fixed against the test server's real `library.json` (the first version read only `user_info.json`,
       which has no names).
 - [x] Optional: `-passivemods=` support (M7: "Passive mod IDs" below Mod IDs).
+- [x] Mod IDs with a developer's test suffix (`928988-dev`, for an approved but unpublished build), in 1.2.2: both
+      boxes refused them and the mod list editor dropped them. One parser (`ModIdUtils`) and `ModIdListValidationRule`
+      now accept a project ID with an optional suffix; the IDs are passed as written, and the editor looks up names
+      and pages by the project ID. Covered by unit tests.
 - [x] Game data files no longer contain `TotalConversions` / `OfficialMods` arrays (M6).
 
 ### M4. Remove SOTF and PGM
@@ -296,10 +345,14 @@ Decision: **plain CurseForge IDs** (no CurseForge API for now).
       (explorer link), the RCON window's offline players (shown with Players → Filter → Show Offline; the
       default filter is online only) and "View Profile", admin names in Server Files.
 - [x] **Test:** with a tribe created on the test server: tribe window (name, owner, members).
+- [x] Official Save Settings (`-usestore`, `-BackupTransferPlayerDatas`) reworked in 1.2.1: the tooltips described ASE
+      (`-newsaveformat`) and now say what each does on ASA and how to switch an existing world (start it once with
+      `-converttostore`, which is in the exe). Backup Transfer Player Datas is only passed with `-usestore`.
 
 ### M6. Maps and game data
 
-- [x] Map list: the ten playable maps found in the installed server's pak tables of contents —
+- [x] Map list (eleven maps with Dragontopia, below): the ten playable maps found in the installed server's pak
+      tables of contents —
       `TheIsland_WP`, `ScorchedEarth_WP`, `TheCenter_WP`, `Aberration_WP`, `Extinction_WP`, `Ragnarok_WP`,
       `Valguero_WP`, `LostColony_WP`, `Genesis_WP`, `Astraeos_WP` (in `SurvivalEvolved.gamedata`; ASE map
       entries removed from the other files). Mod maps can still be typed into the editable map box.
@@ -307,8 +360,9 @@ Decision: **plain CurseForge IDs** (no CurseForge API for now).
       pak directory index (which classes exist — 207,568 asset paths, read from the `.utoc` files), the existing
       ASE data (names, engram levels/points, tameability for classes that carried over) and the ARK wiki's Cargo
       tables `Items`, `Creatures`, `Entities`, `Craftables` plus its Creature IDs and Engram class names pages
-      (names, categories, tameability, engram levels/points for new content). Scripts in the scratchpad:
-      `utoc_index.py`, `asa_gamedata.py`.
+      (names, categories, tameability, engram levels/points for new content). `utoc_index.py` is in
+      `tools\GameData`; this first pass's own script (`asa_gamedata.py`) wasn't kept, but the Dragontopia script there
+      follows the same rules.
   - Kept: every ASE class that exists in ASA (310 creatures, 481 engrams, 986 items, 203 spawners, 101 crates,
     27 drop inventories). Dropped: classes ASA doesn't have (Primitive Plus entirely; ASE structure engrams
     replaced by the integrated S+ ones; a few map-specific creatures, spawners and inventories).
@@ -363,19 +417,22 @@ Decision: **plain CurseForge IDs** (no CurseForge API for now).
       like the profile's map box ("The Island"), and the profile, server and map cells are `TextBlock`s, so
       underscores in names show and long names end in "…".
 
-### M7. Settings review (`ServerProfile.cs`, 451 properties / 305 INI keys)
+### M7. Settings review (`ServerProfile.cs`)
+
+When the review started, the profile had 451 properties and 305 INI keys; in 1.4.0 it has 476 and 354.
 
 Method: every INI key and launch option the manager writes was checked against the ASA server binary (key names
 appear as UTF-16 `GConfig` lookups or ASCII reflection names) and against the ARK wiki's server configuration page,
 whose raw wikitext marks each option `inASA` / `inASE`. Map-specific keys read by map blueprints can't be found in the
 exe (the content paks are compressed), so the maps the server ships with were read from the pak directory indexes:
 The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnarok, Valguero, Lost Colony, Genesis
-(no Fjordur, Crystal Isles, Lost Island or Genesis 2).
+(no Fjordur, Crystal Isles, Lost Island or Genesis 2). Dragontopia came in December.
 
 - [x] Removed (not in the ASA binary, not listed for ASA): Fjordur traversal buff (+ its "Fjordur settings" group),
       `AllowIntegratedSPlusStructures`, NPC network stasis range scaling (override + 3 keys), `bDisableDinoBreeding`.
 - [x] Kept, contrary to the first plan: Extinction event, Genesis, Hexagons, Ragnarok, cryopod nerf — their maps ship
       with ASA and the binary still reads the keys. Genesis 2 world buffs etc. are still read by the binary; kept.
+      (Corrected in December: the five `[Ragnarok]` keys aren't in the binary; see Open items.)
 - [x] `BanListURL` default → ASA's official list `https://cdn2.arkdedicated.com/asa/BanList.txt` (from the binary).
 - [x] Added ASA-only settings (wiki `inASA = Yes`, `inASE = No`), all written only when changed from the server
       default (`WriteIfNotValue`), or nullable (checkbox + slider) where the default isn't known:
@@ -439,13 +496,13 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
     `MaxActiveDTDefendOutposts`, `MaxActiveDTDragonNestOutposts`, `MaxActiveDTTrenchDragonNestOutposts`,
     `MaxActiveDTGoldIslands` (int config properties, read by name next to the outpost keys). The only other
     Dragontopia properties are the Elemental Island keys (already added) and runtime state (`PendingMarketPayments`).
-  - Not added: about 100 older keys the server reads but the wiki doesn't document (per-kill XP multipliers,
+  - Not added: 80 older Game.ini keys the server reads but the wiki doesn't document (per-kill XP multipliers,
     recall beacon, dino stacking detection, `Max*SP` single-player outpost limits, mesh checking, RTS mode scales,
     blueprint quality caps, class speed / stamina multipliers and others). Without the previous exe there's no way
     to tell which of them are new.
   - Found: two Game.ini keys the manager writes aren't read from Game.ini. `AdjustableMutagenSpawnDelayMultiplier`
     is a game-mode property without the config flag, and `PreventBreedingForClassNames` is a game-state property
-    without it; neither is read by name (no UTF-16 literal). Not changed yet.
+    without it; neither is read by name (no UTF-16 literal). Not changed; see Open items.
   - Removed: Disable VAC, Force DirectX 10, Force Shader Model 4 and Force Low Memory (Administration > Server
     Options). Their `-insecure`, `-d3d10`, `-sm4` and `-lowmemory` aren't in the exe; only longer strings contain
     them (`d3d10warp.dll`, `SM4_REMOVED`, `gc.LowMemory.*`, a websocket error message). The profile properties,
@@ -453,7 +510,7 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
     even columns. Profiles saved with them still load (unit test; unknown keys are ignored).
   - Found: GameUserSettings keys with no literal in the exe: the `[Ragnarok]` section's five, `MaxTrainCars` and
     `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them (the game content is compressed, so not
-    searched). Not changed yet.
+    searched). Not changed; see Open items.
 
 ### M8. Links, text and branding
 
@@ -462,7 +519,7 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
       Discord's getting-started guide. (`AppPatchNotesUrlSotF` went in M4.)
 - [x] Removed the ASM-forum buttons and settings (`GameDataUrl`, `ServerManagerPluginUrl`): no forum exists for
       this app. The app's own patch-notes buttons (main window, Server Monitor) hide when no release feed or
-      patch-notes URL is configured (none is), like the Donate / Discord buttons.
+      patch-notes URL is configured. None was until 1.2.0; they now open the GitHub Releases page.
 - [x] Deleted Bletch's release history (`VersionFeed.xml` / `VersionFeedBeta.xml`, app and Discord plugin).
 - [x] Discord plugin detached from upstream: it reported the machine's public IP to the upstream API every 12 hours
       (`CallHomeAsync`) and checked / downloaded plugin updates from Bletch1971's GitHub. The call-home is
@@ -475,10 +532,12 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
       "ARK Server Manager" text was left in the English strings or the code.
 - [x] App icon: an original icon (wrench over a three-toed track on a teal tile) replaces the ASE ARK-logo icon
       (`Art/favicon.ico`, 16–256 px; drawn by a script, no ARK / Wildcard artwork).
-- Note: the other languages' RCON help still says "steam id" (translations not updated).
+- Note: the translations weren't updated. Some still say Steam ID (RCON help, the add-player window), and the French
+  Server Files label still names `AllowedCheaterSteamIDs`.
 - [x] **Test:** the new icon shows on the window and taskbar; Help opens the wiki; the server patch notes button
-      opens the wiki's Patch Notes; the main window and Server Monitor have no patch-notes button; Game Data and
-      Plugins windows have no forum button; admins added in Server Files land in `AllowedCheaterAccountIDs.txt`.
+      opens the wiki's Patch Notes; the main window and Server Monitor have no patch-notes button (until
+      1.2.0); Game Data and Plugins windows have no forum button; admins added in Server Files land in
+      `AllowedCheaterAccountIDs.txt`.
 
 ---
 
@@ -491,8 +550,8 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
       don't affect `HttpClient`. The unused `PerformCallToAPIAsync` is deleted.
 - [x] Discord plugin: its update check, download button and patch-notes window are deleted (their URLs were blanked
       in M8, so the patch-notes button did nothing), with their settings, texts, the two icons and the
-      `System.ServiceModel.Syndication` package. The app's own version feed window stays (hidden while no feed
-      URL is set; it could show a GitHub releases feed later).
+      `System.ServiceModel.Syndication` package. The app's own version feed window stays but is unused: no feed URL is
+      set, so the patch-notes buttons open the Releases page instead (since 1.2.0).
 - [x] WFO2000 (40 getters, counted twice in the old build): each command getter now creates its `RelayCommand`
       once (`field ??=`). None captured state at creation, so behaviour is unchanged.
 - [x] SYSLIB0051: the last legacy serialization constructor (`PluginException`) removed.
@@ -511,7 +570,8 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
 - [x] Upstream's `.azure/` pipelines, Inno Setup script and `.github/workflows/msbuild.yml` deleted; the GitHub
       workflow would have run (and failed) on every push to the new repo. Releases are built with
       `tools\Release\Build-Release.ps1`.
-- [x] Unit tests are self-contained; `dotnet test src\Server-Managers.slnx` runs 45, all passing.
+- [x] Unit tests are self-contained; `dotnet test src\Server-Managers.slnx` ran 45 then and runs 154 in 1.4.0, all
+      passing.
   - `ZipUtilsUnitTest` builds its own zip in a temp folder (it read one from `D:\_smtest`).
   - `DiscordPluginUnitTest` asserted nothing (`Assert.IsTrue(true)`), posted to any webhooks in a local plugin
     config and opened modal windows. It now tests the webhook message (prefix, styles, truncation, encoding,
@@ -597,14 +657,19 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
         running; they now check `HasExited`.
       - Checked against a stand-in server (RCON with a slow `saveworld`, Ctrl+C handling) driven by a console-less
         program, like the app: RCON stop in 2.3 s, Ctrl+C stop without RCON and with a wrong RCON password, kill
-        after 60 s when Ctrl+C is ignored, and starting processes afterwards. Not yet on a real ASA server.
+        after 60 s when Ctrl+C is ignored, and starting processes afterwards.
+      - Then on the test server (November 22, 2026, three stops): `saveworld` answered "World Saved" within 0.4 s and
+        the server exited 14–15 s later, saved. The Ctrl+C and kill steps have only run against the stand-in.
+- [x] A data folder on a drive that's gone (settings copied to another PC, a removed drive or changed drive letter)
+      crashed the app at startup. It now says the folder can't be found and opens the Data Folder Selection window
+      (Cancel quits); scheduled tasks exit with code 1012 instead of waiting on a message.
 
 ---
 
 ## Release checklist
 
-What's left before a public release (not planned soon). The repo is a public GitHub fork (`origin`, branch
-`main`); Bletch's repo is `upstream`.
+What had to be done before the first public release. All of it is done: 1.1.0 came out on November 22, 2026, and the
+later versions are listed under [Releases](#releases).
 
 - [x] **Permission from Bletch**, then a license. ARK Server Manager had no license file. Asked in November
       2026 on Discord, by email and with a pull request adding the MIT license to his repo (his repo has issues
@@ -636,11 +701,11 @@ What's left before a public release (not planned soon). The repo is a public Git
       minimized dialog would sit in a corner of the desktop with its owner blocked.
 - [x] **Updates after release:** there's no self-updater. Users update by extracting the new zip over the old
       folder: settings live outside it, and scheduled tasks (which store the exe's path) and the `Plugins` folder
-      need the same folder. The repo is public, so an update check needs no token; it waits for the first release.
-      Then: first an update notice (ask GitHub for the latest release at startup, link to it); later,
-      optionally, one-click updates, either a small updater (download, check the SHA-256, extract over the folder
-      keeping `Plugins`, restart) or Velopack (MIT; but it replaces its install folder on every update, so plugins
-      would have to move out of the app folder first, and scheduled tasks be recreated once).
+      need the same folder. The repo is public, so an update check needs no token. The plan had two steps: an update
+      notice, which is done (below), and optionally one-click updates, which aren't ("not yet", November 2026).
+      Those would be either a small updater (download, check the SHA-256, extract over the folder keeping `Plugins`,
+      restart) or Velopack (MIT; but it replaces its install folder on every update, so plugins would have to move
+      out of the app folder first, and scheduled tasks be recreated once).
       The release workflow (below) gives an update check what it needs: a GitHub release per version, tagged
       `v<version>`, with `JVH-Ark-Ascended-Server-Manager-<version>.zip` and its `.sha256`. The zip has a top
       folder named after the version, so an updater (or the README's "extract over the old folder") must copy that
@@ -649,7 +714,7 @@ What's left before a public release (not planned soon). The repo is a public Git
       (`AppLatestReleaseApiUrl`, `Utils\AppUpdateHelper.cs`) and, when its tag is newer, shows "Version x.y.z is
       available" next to the version, opening the release page (only github.com pages are opened). Off with
       **Check for new versions** in Settings; failures (no network, GitHub's hourly limit) are only logged.
-      The patch-notes button opens the Releases page. One-click updates (above) stay optional, for later.
+      The patch-notes button opens the Releases page.
       December 2026: a running app checks again every 6 hours (`AppUpdateCheckIntervalMinutes`, application
       setting, 360), and the tray icon announces each new version once with a notification that opens the release
       page (`AppUpdateNotifiedVersion` remembers the last one announced, across restarts).
@@ -659,8 +724,8 @@ What's left before a public release (not planned soon). The repo is a public Git
       on a `v*` tag: checks the tag against `<Version>` and that CHANGELOG.md has the version's section, tests,
       runs `Build-Release.ps1`, writes the `.sha256` and publishes the release with `gh release create` (no
       third-party actions). Run by hand, it's a trial build that keeps the zip as a workflow artifact for 7 days.
-      `global.json` pins SDK 11.0.100 (latest feature band allowed). Check: the first Build run after pushing, and
-      a trial Release run. Actions minutes are free on a public repo.
+      `global.json` pins SDK 11.0.100 (latest feature band allowed). Actions minutes are free on a public repo.
+      Every release since 1.1.0 was published this way.
 - [x] **README:** describe the app properly for people finding the repo: what it does in more depth, screenshots,
       a setup walkthrough. Rewritten with grouped features, three screenshots in `docs/images` (main window, Dino
       Settings, Server Monitor; taken on the UiDriver test copy with demo profiles, an example IP from the
@@ -672,7 +737,7 @@ What's left before a public release (not planned soon). The repo is a public Git
       (`--artifacts-path`, so a copy of the app running from `bin\Release` doesn't get in the way), adds README,
       CHANGELOG and THIRD-PARTY-NOTICES, refuses settings backups, the updater and `.pdb` files, checks the
       stamped version, and zips it into `artifacts\` with its SHA-256. The version is one `<Version>` in
-      `src\Directory.Build.props` (1.4.0 now; the AssemblyInfo files no longer set one). It must stay above 1.0: user
+      `src\Directory.Build.props` (the AssemblyInfo files no longer set one). It must stay above 1.0: user
       settings live in a folder per version, and `Config.Upgrade()` only copies them from a lower one.
 - [x] **Manual test checklist** below, especially scheduled tasks (need admin), "Create shortcut" and the
       Discord bot. All ticked in November 2026.
@@ -685,7 +750,9 @@ What's left before a public release (not planned soon). The repo is a public Git
 
 ---
 
-## Manual test checklist (run after each milestone)
+## Manual test checklist
+
+All ticked in November 2026. After a change, repeat the items it touches.
 
 - [x] App starts (admin prompt, first-run data folder on a clean settings folder), main window shows. First run
       tested on the test copy with no data folder set (November 2026): the Data Folder Selection window offered the
@@ -722,7 +789,8 @@ What's left before a public release (not planned soon). The repo is a public Git
       saved and zipped; the update filled the new cache folder, then saved, stopped, backed up, updated and
       restarted the server; the shutdown saved, stopped, backed up and restarted it; auto-start started it. The
       first auto-start run had the server crash at second 0 (access violation in user32, crash report in
-      `Saved\Crashes`); the second started normally, so a one-off for now. Found on the way: a task waiting
+      `Saved\Crashes`); the second started normally, and there's been no crash report since (checked December 23), so a
+      one-off. Found on the way: a task waiting
       for another one's server lock gave up when that one was ended early (the lock is handed over as
       abandoned); it now takes the lock over.
 - [x] Server Monitor: "Create shortcut" produces a working desktop shortcut. Tested in November 2026: the button
@@ -739,14 +807,19 @@ What's left before a public release (not planned soon). The repo is a public Git
 
 ---
 
-## Decisions needed
+## Decisions
 
-1. **CurseForge API key** — names of downloaded mods now come from the server's own mod library, so a key
-   would only add names of mods the server hasn't downloaded yet, and update info. Not needed for now.
-2. ~~**Player list**~~ — decided: hidden in M5, then brought back on AsaSavegameToolkit.
-3. **Game data source** for ASA creatures/engrams/items (M6).
-4. **Keep or drop** the Discord bot, Discord plugin and plugin system.
-5. **License / permission** from the original author before sharing builds.
+None are open.
+
+1. **CurseForge API key:** not used. Names of downloaded mods come from the server's own mod library, so a key
+   would only add names of mods the server hasn't downloaded yet, and update info.
+2. **Player list:** hidden in M5, then brought back on AsaSavegameToolkit.
+3. **Game data source:** the server's pak indexes for which classes exist, the ARK wiki for names, levels and points
+   (M6).
+4. **Discord bot, Discord plugin and plugin system:** kept. The plugin is detached from upstream (M8, Phase 4), and the
+   bot was fixed and tested in November 2026.
+5. **License:** MIT, with Bletch's permission (Release checklist).
+6. **In-place updates:** not yet (November 2026); the app only announces new versions.
 
 ## Sources
 
