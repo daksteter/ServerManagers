@@ -68,6 +68,7 @@ namespace ServerManagerTool.Lib
             this.ClearNullableValue(OverrideMaxExperiencePointsDinoProperty);
             this.ClearNullableValue(ImprintlimitProperty);
             this.ClearNullableValue(GBUsageToForceRestartProperty);
+            this.ClearNullableValue(AutoRestartIntervalSecondsProperty);
             this.ClearNullableValue(MaxActiveOutpostsProperty);
             this.ClearNullableValue(MaxActiveResourceCachesProperty);
             this.ClearNullableValue(MaxActiveCityOutpostsProperty);
@@ -118,6 +119,7 @@ namespace ServerManagerTool.Lib
             this.ConfigOverrideSupplyCrateItems = new SupplyCrateOverrideList(nameof(ConfigOverrideSupplyCrateItems));
             this.ExcludeItemIndices = new ExcludeItemIndicesOverrideList(nameof(ExcludeItemIndices));
             this.PreventTransferForClassNames = new PreventTransferOverrideList(nameof(PreventTransferForClassNames));
+            this.CheatTeleportLocations = new CheatTeleportLocationList(nameof(CheatTeleportLocations));
 
             this.ConfigAddNPCSpawnEntriesContainer = new NPCSpawnContainerList<NPCSpawnContainer>(nameof(ConfigAddNPCSpawnEntriesContainer), NPCSpawnContainerType.Add);
             this.ConfigSubtractNPCSpawnEntriesContainer = new NPCSpawnContainerList<NPCSpawnContainer>(nameof(ConfigSubtractNPCSpawnEntriesContainer), NPCSpawnContainerType.Subtract);
@@ -814,6 +816,31 @@ namespace ServerManagerTool.Lib
             set { SetValue(UseItemDupeCheckProperty, value); }
         }
 
+        // -DisableDupeLogDeletes stops -ForceDupeLog from working, so only one of them is passed
+        public static readonly DependencyProperty ForceDupeLogProperty = DependencyProperty.Register(nameof(ForceDupeLog), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
+        [DataMember]
+        public bool ForceDupeLog
+        {
+            get { return (bool)GetValue(ForceDupeLogProperty); }
+            set { SetValue(ForceDupeLogProperty, value); }
+        }
+
+        public static readonly DependencyProperty DisableDupeLogDeletesProperty = DependencyProperty.Register(nameof(DisableDupeLogDeletes), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
+        [DataMember]
+        public bool DisableDupeLogDeletes
+        {
+            get { return (bool)GetValue(DisableDupeLogDeletesProperty); }
+            set { SetValue(DisableDupeLogDeletesProperty, value); }
+        }
+
+        public static readonly DependencyProperty UseCharacterTrackerProperty = DependencyProperty.Register(nameof(UseCharacterTracker), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Administration, WriteIfNotValue = false)]
+        public bool UseCharacterTracker
+        {
+            get { return (bool)GetValue(UseCharacterTrackerProperty); }
+            set { SetValue(UseCharacterTrackerProperty, value); }
+        }
+
         public static readonly DependencyProperty NoWildBabiesProperty = DependencyProperty.Register(nameof(NoWildBabies), typeof(bool), typeof(ServerProfile), new PropertyMetadata(false));
         [DataMember]
         public bool NoWildBabies
@@ -862,6 +889,15 @@ namespace ServerManagerTool.Lib
             set { SetValue(GBUsageToForceRestartProperty, value); }
         }
 
+        // the server's default isn't known, so it's only written when ticked
+        public static readonly DependencyProperty AutoRestartIntervalSecondsProperty = DependencyProperty.Register(nameof(AutoRestartIntervalSeconds), typeof(NullableValue<int>), typeof(ServerProfile), new PropertyMetadata(new NullableValue<int>(false, 86400)));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Administration)]
+        public NullableValue<int> AutoRestartIntervalSeconds
+        {
+            get { return (NullableValue<int>)GetValue(AutoRestartIntervalSecondsProperty); }
+            set { SetValue(AutoRestartIntervalSecondsProperty, value); }
+        }
+
         public static readonly DependencyProperty CosmeticWhitelistOverrideProperty = DependencyProperty.Register(nameof(CosmeticWhitelistOverride), typeof(string), typeof(ServerProfile), new PropertyMetadata(string.Empty));
         [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Administration, WriteIfNotValue = "", QuotedString = QuotedStringType.True)]
         public string CosmeticWhitelistOverride
@@ -876,6 +912,24 @@ namespace ServerManagerTool.Lib
         {
             get { return (string)GetValue(AdminListURLProperty); }
             set { SetValue(AdminListURLProperty, value); }
+        }
+
+        // how often, in seconds, the server checks AdminListURL (at least 3)
+        public static readonly DependencyProperty UpdateAllowedCheatersIntervalProperty = DependencyProperty.Register(nameof(UpdateAllowedCheatersInterval), typeof(float), typeof(ServerProfile), new PropertyMetadata(600.0f));
+        [IniFileEntry(IniFiles.GameUserSettings, IniSections.GUS_ServerSettings, ServerProfileCategory.Administration, WriteIfNotValue = 600.0f)]
+        public float UpdateAllowedCheatersInterval
+        {
+            get { return (float)GetValue(UpdateAllowedCheatersIntervalProperty); }
+            set { SetValue(UpdateAllowedCheatersIntervalProperty, value); }
+        }
+
+        // they belong to this server's map, so profile sync leaves them alone
+        public static readonly DependencyProperty CheatTeleportLocationsProperty = DependencyProperty.Register(nameof(CheatTeleportLocations), typeof(CheatTeleportLocationList), typeof(ServerProfile), new PropertyMetadata(null));
+        [IniFileEntry(IniFiles.Game, IniSections.Game_ShooterGameMode, ServerProfileCategory.Administration)]
+        public CheatTeleportLocationList CheatTeleportLocations
+        {
+            get { return (CheatTeleportLocationList)GetValue(CheatTeleportLocationsProperty); }
+            set { SetValue(CheatTeleportLocationsProperty, value); }
         }
 
         public static readonly DependencyProperty ProcessPriorityProperty = DependencyProperty.Register(nameof(ProcessPriority), typeof(string), typeof(ServerProfile), new PropertyMetadata("normal"));
@@ -4513,6 +4567,15 @@ namespace ServerManagerTool.Lib
                 serverArgs.Append(" -UseItemDupeCheck");
             }
 
+            if (this.DisableDupeLogDeletes)
+            {
+                serverArgs.Append(" -DisableDupeLogDeletes");
+            }
+            else if (this.ForceDupeLog)
+            {
+                serverArgs.Append(" -ForceDupeLog");
+            }
+
             if (this.NoUnderMeshChecking)
             {
                 serverArgs.Append(" -noundermeshchecking");
@@ -5555,6 +5618,9 @@ namespace ServerManagerTool.Lib
             this.ClearValue(ServerPlatformMicrosoftStoreProperty);
             this.ClearValue(OutputServerLogProperty);
             this.ClearValue(UseItemDupeCheckProperty);
+            this.ClearValue(ForceDupeLogProperty);
+            this.ClearValue(DisableDupeLogDeletesProperty);
+            this.ClearValue(UseCharacterTrackerProperty);
 
             this.ClearValue(AltSaveDirectoryNameProperty);
             this.ClearValue(CrossArkClusterIdProperty);
@@ -5566,8 +5632,10 @@ namespace ServerManagerTool.Lib
             this.ClearValue(DoCustomCosmeticValidationProperty);
             this.ClearValue(AlwaysTickDedicatedSkeletalMeshesProperty);
             this.ClearNullableValue(GBUsageToForceRestartProperty);
+            this.ClearNullableValue(AutoRestartIntervalSecondsProperty);
             this.ClearValue(CosmeticWhitelistOverrideProperty);
             this.ClearValue(AdminListURLProperty);
+            this.ClearValue(UpdateAllowedCheatersIntervalProperty);
         }
 
         public void ResetServerBadWordFilterOptions()
@@ -5635,6 +5703,7 @@ namespace ServerManagerTool.Lib
             this.ClearNullableValue(MOTDIntervalProperty);
 
             ResetServerOptions();
+            this.CheatTeleportLocations = new CheatTeleportLocationList(nameof(CheatTeleportLocations));
             ResetServerBadWordFilterOptions();
             ResetServerLogOptions();
 
@@ -6297,6 +6366,9 @@ namespace ServerManagerTool.Lib
                 this.SetValue(ClusterDirOverrideProperty, sourceProfile.ClusterDirOverride);
             }
             this.SetValue(UseItemDupeCheckProperty, sourceProfile.UseItemDupeCheck);
+            this.SetValue(ForceDupeLogProperty, sourceProfile.ForceDupeLog);
+            this.SetValue(DisableDupeLogDeletesProperty, sourceProfile.DisableDupeLogDeletes);
+            this.SetValue(UseCharacterTrackerProperty, sourceProfile.UseCharacterTracker);
 
             // server filter options
             this.SetValue(EnableBadWordListURLProperty, sourceProfile.EnableBadWordListURL);
@@ -6334,8 +6406,11 @@ namespace ServerManagerTool.Lib
             this.SetValue(DoCustomCosmeticValidationProperty, sourceProfile.DoCustomCosmeticValidation);
             this.SetValue(AlwaysTickDedicatedSkeletalMeshesProperty, sourceProfile.AlwaysTickDedicatedSkeletalMeshes);
             this.SetNullableValue(GBUsageToForceRestartProperty, sourceProfile.GBUsageToForceRestart);
+            this.SetNullableValue(AutoRestartIntervalSecondsProperty, sourceProfile.AutoRestartIntervalSeconds);
             this.SetValue(CosmeticWhitelistOverrideProperty, sourceProfile.CosmeticWhitelistOverride);
             this.SetValue(AdminListURLProperty, sourceProfile.AdminListURL);
+            this.SetValue(UpdateAllowedCheatersIntervalProperty, sourceProfile.UpdateAllowedCheatersInterval);
+            // not CheatTeleportLocations: the coordinates only fit this server's map
         }
 
         private void SyncAutomaticManagement(ServerProfile sourceProfile)

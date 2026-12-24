@@ -1,6 +1,8 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using ServerManagerTool.Enums;
 using ServerManagerTool.Lib;
 using System.IO;
+using System.Linq;
 
 namespace ServerManagerTool.UnitTests
 {
@@ -234,6 +236,23 @@ namespace ServerManagerTool.UnitTests
         }
 
         [TestMethod]
+        [DataRow(false, false, false, false)]
+        [DataRow(true, false, true, false)]
+        [DataRow(false, true, false, true)]
+        [DataRow(true, true, false, true)] // -DisableDupeLogDeletes stops -ForceDupeLog from working
+        public void GetServerArgs_DupeLogOptions_AreNeverPassedTogether(bool force, bool disableDeletes, bool forcePassed, bool disablePassed)
+        {
+            var profile = NewProfile();
+            profile.ForceDupeLog = force;
+            profile.DisableDupeLogDeletes = disableDeletes;
+
+            var args = profile.GetServerArgs();
+
+            Assert.AreEqual(forcePassed, args.Contains(" -ForceDupeLog"));
+            Assert.AreEqual(disablePassed, args.Contains(" -DisableDupeLogDeletes"));
+        }
+
+        [TestMethod]
         public void LoadFromProfileFile_RemovedLaunchOptions_StillLoadsAndDoesNotPassThem()
         {
             // Disable VAC, Force DirectX 10, Force Shader Model 4 and Force low memory were removed: the ASA server
@@ -281,6 +300,8 @@ namespace ServerManagerTool.UnitTests
             "LimitCloningChambersInTribeNum", "LimitCloningChambersInRangeNum", "LimitCloningChambersRange",
             "MaxActiveDTAttackOutposts", "MaxActiveDTDefendOutposts", "MaxActiveDTDragonNestOutposts",
             "MaxActiveDTTrenchDragonNestOutposts", "MaxActiveDTGoldIslands",
+            // on the ARK wiki for ASA
+            "UseCharacterTracker", "AutoRestartIntervalSeconds", "UpdateAllowedCheatersInterval", "CheatTeleportLocations",
         ];
 
         [TestMethod]
@@ -369,6 +390,172 @@ namespace ServerManagerTool.UnitTests
                 Directory.Delete(dir, true);
             }
         }
+
+        [TestMethod]
+        public void SaveConfigFile_WikiListedSettingsChanged_AreWrittenAndReadBack()
+        {
+            var dir = NewTempDir();
+            try
+            {
+                var profile = NewProfile();
+                profile.UseCharacterTracker = true;
+                profile.AutoRestartIntervalSeconds = new(true, 43200);
+                profile.UpdateAllowedCheatersInterval = 120f;
+                profile.SaveConfigFile(dir);
+
+                var gameUserSettings = File.ReadAllText(Path.Combine(dir, "GameUserSettings.ini"));
+                Assert.Contains("UseCharacterTracker=True", gameUserSettings);
+                Assert.Contains("AutoRestartIntervalSeconds=43200", gameUserSettings);
+                Assert.Contains("UpdateAllowedCheatersInterval=120.000000", gameUserSettings);
+
+                var loaded = ServerProfile.LoadFromConfigFiles(Path.Combine(dir, "GameUserSettings.ini"), NewProfile());
+                Assert.IsTrue(loaded.UseCharacterTracker);
+                Assert.IsTrue(loaded.AutoRestartIntervalSeconds.Equals(43200));
+                Assert.AreEqual(120f, loaded.UpdateAllowedCheatersInterval);
+
+                // back to the defaults: the keys go away again
+                loaded.ResetServerOptions();
+                loaded.SaveConfigFile(dir);
+                var ini = ReadIniFiles(dir);
+                Assert.DoesNotContain("UseCharacterTracker=", ini);
+                Assert.DoesNotContain("AutoRestartIntervalSeconds=", ini);
+                Assert.DoesNotContain("UpdateAllowedCheatersInterval=", ini);
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        #endregion
+
+        #region Cheat teleport locations
+
+        [TestMethod]
+        public void SaveConfigFile_CheatTeleportLocations_AreWrittenAsTheServerReadsThemAndReadBack()
+        {
+            var dir = NewTempDir();
+            var culture = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                // decimal commas and a non-ASCII minus sign must not reach the file
+                var commaCulture = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.GetCultureInfo("de-DE").Clone();
+                commaCulture.NumberFormat.NegativeSign = "\u2212";
+                System.Globalization.CultureInfo.CurrentCulture = commaCulture;
+
+                var profile = NewProfile();
+                profile.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "Hightower", X = 467967, Y = -359082, Z = 6879 });
+                profile.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "Cave, (north)", X = -260638.25, Y = 0, Z = -11202.5 });
+                profile.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "" });
+                profile.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "a\"b" });
+                profile.SaveConfigFile(dir);
+
+                var game = File.ReadAllText(Path.Combine(dir, "Game.ini"));
+                Assert.Contains("CheatTeleportLocations=(TeleportName=\"Hightower\",TeleportLocation=(X=467967.0,Y=-359082.0,Z=6879.0))", game);
+                Assert.Contains("CheatTeleportLocations=(TeleportName=\"Cave, (north)\",TeleportLocation=(X=-260638.25,Y=0.0,Z=-11202.5))", game);
+                Assert.AreEqual(2, game.Split("CheatTeleportLocations=").Length - 1, "locations without a usable name aren't written");
+
+                var loaded = ServerProfile.LoadFromConfigFiles(Path.Combine(dir, "Game.ini"), NewProfile()).CheatTeleportLocations;
+                Assert.HasCount(2, loaded);
+                Assert.IsTrue(loaded.IsEnabled);
+                Assert.AreEqual("Cave, (north)", loaded[1].TeleportName);
+                Assert.AreEqual(-260638.25, loaded[1].X);
+                Assert.AreEqual(0, loaded[1].Y);
+                Assert.AreEqual(-11202.5, loaded[1].Z);
+                Assert.AreEqual("Y", loaded[1].ValidStatus);
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = culture;
+                Directory.Delete(dir, true);
+            }
+        }
+
+        [TestMethod]
+        public void SaveConfigFile_CheatTeleportLocationsCleared_AreRemovedFromTheFile()
+        {
+            var dir = NewTempDir();
+            try
+            {
+                var profile = NewProfile();
+                profile.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "Base" });
+                profile.SaveConfigFile(dir);
+                Assert.Contains("CheatTeleportLocations=", ReadIniFiles(dir));
+
+                profile.CheatTeleportLocations.Clear();
+                profile.SaveConfigFile(dir);
+                Assert.DoesNotContain("CheatTeleportLocations=", ReadIniFiles(dir));
+            }
+            finally
+            {
+                Directory.Delete(dir, true);
+            }
+        }
+
+        [TestMethod]
+        [DataRow("CheatTeleportLocations=(TeleportName=\"Hightower\",TeleportLocation=(X=467967.0,Y=-359082.0,Z=6879.0))", "Hightower", 467967.0, -359082.0, 6879.0)]
+        [DataRow("CheatTeleportLocations=( TeleportLocation = ( Z=3 , Y=2, x=1 ), TeleportName = Base )", "Base", 1.0, 2.0, 3.0)]
+        [DataRow("CheatTeleportLocations=(TeleportName=\"X=9\",TeleportLocation=(X=1.5,Z=-2))", "X=9", 1.5, 0.0, -2.0)]
+        [DataRow("CheatTeleportLocations=nonsense", "", 0.0, 0.0, 0.0)]
+        public void CheatTeleportLocation_FromIniValue(string line, string name, double x, double y, double z)
+        {
+            var location = ServerManagerTool.Common.Model.AggregateIniValue.FromINIValue<CheatTeleportLocation>(line);
+
+            Assert.AreEqual(name, location.TeleportName);
+            Assert.AreEqual(x, location.X);
+            Assert.AreEqual(y, location.Y);
+            Assert.AreEqual(z, location.Z);
+        }
+
+        [TestMethod]
+        public void CheatTeleportLocations_AddFromText_TakesOnlyTheirLinesAndMarksDuplicateNames()
+        {
+            var locations = new CheatTeleportLocationList("CheatTeleportLocations");
+            locations.AddFromText("[/script/shootergame.shootergamemode]\r\nbDisablePhotoMode=True\r\n"
+                + "  CheatTeleportLocations=(TeleportName=\"Base\",TeleportLocation=(X=1.0,Y=2.0,Z=3.0))\n"
+                + "CheatTeleportLocations=(TeleportName=\"Cave\",TeleportLocation=(X=4.0,Y=5.0,Z=6.0))");
+            Assert.HasCount(2, locations);
+
+            locations.AddFromText("CheatTeleportLocations=(TeleportName=\"BASE\",TeleportLocation=(X=7.0,Y=8.0,Z=9.0))");
+            CollectionAssert.AreEqual(new[] { "W", "Y", "W" }, locations.Select(l => l.ValidStatus).ToArray());
+
+            // the marks follow every change of a row
+            locations[2].TeleportName = "Tower";
+            CollectionAssert.AreEqual(new[] { "Y", "Y", "Y" }, locations.Select(l => l.ValidStatus).ToArray());
+            locations[2].TeleportName = " ";
+            Assert.AreEqual("N", locations[2].ValidStatus);
+
+            locations.AddFromText(null);
+            Assert.HasCount(3, locations);
+            locations.Clear();
+            Assert.IsFalse(locations.IsEnabled);
+        }
+
+        [TestMethod]
+        public void SyncSettings_Administration_CopiesTheNewOptionsButNotTheTeleportLocations()
+        {
+            var source = NewProfile();
+            source.UseCharacterTracker = true;
+            source.ForceDupeLog = true;
+            source.AutoRestartIntervalSeconds = new(true, 7200);
+            source.UpdateAllowedCheatersInterval = 60f;
+            source.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "OtherMap" });
+
+            var target = NewProfile();
+            target.CheatTeleportLocations.Add(new CheatTeleportLocation { TeleportName = "Mine" });
+            target.SyncSettings(ServerProfileCategory.Administration, source);
+
+            Assert.IsTrue(target.UseCharacterTracker);
+            Assert.IsTrue(target.ForceDupeLog);
+            Assert.IsTrue(target.AutoRestartIntervalSeconds.Equals(7200));
+            Assert.AreEqual(60f, target.UpdateAllowedCheatersInterval);
+            Assert.HasCount(1, target.CheatTeleportLocations);
+            Assert.AreEqual("Mine", target.CheatTeleportLocations[0].TeleportName);
+        }
+
+        #endregion
+
+        #region Config file helpers
 
         private static string NewTempDir()
         {

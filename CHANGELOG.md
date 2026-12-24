@@ -9,6 +9,18 @@ Changes before the fork are in the original project's history.
 
 ## [Unreleased]
 
+### Added
+
+- **Six more server options** that the ARK wiki lists for ASA. All are off or at the server's default until you change
+  them:
+  - **Administration > Cheat teleport locations:** named places admins can go to with `cheat TP <name>`. Add them by
+    hand (`cheat ccc` in the game copies the coordinates of where you stand) or paste the `CheatTeleportLocations`
+    lines from another `Game.ini`. Profile sync leaves the list alone, as the coordinates only fit one map.
+  - **Administration > Server Options:** character tracking, **Force dupe logs** and **Disable dupe log deletes**
+    (`-ForceDupeLog`, `-DisableDupeLogDeletes`), how often the server checks the admin list URL, and an automatic
+    restart after a set time. The wiki reports that this restart shuts the server down without starting it again; the
+    scheduled shutdown and restart in Automatic Management is safer.
+
 ## [1.4.0] - 2026-12-23
 
 ### Added

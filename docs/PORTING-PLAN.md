@@ -62,10 +62,10 @@ Nothing here blocks a release.
   - GameUserSettings: the five `[Ragnarok]` keys (`AllowMultipleTamedUnicorns`, `UnicornSpawnInterval`,
     `EnableVolcano`, `VolcanoInterval`, `VolcanoIntensity`; the wiki has them for ASE, unknown for ASA),
     `MaxTrainCars` and `WorldBossKingKaijuSpawnTime` (both on the wiki for ASA). A map's blueprints may read them.
-- **Settings the server reads that the manager doesn't offer** (M7):
-  - On the wiki for ASA: `CheatTeleportLocations` (needs a list editor), `UseCharacterTracker`,
-    `UpdateAllowedCheatersInterval`, `AutoRestartIntervalSeconds`, `-ForceDupeLog`, `-DisableDupeLogDeletes`.
-  - Not on the wiki: 80 Game.ini keys. Each needs a test on a server to find out what it does.
+- **Settings the server reads that the manager doesn't offer** (M7): 80 Game.ini keys that aren't on the wiki. Each
+  needs a test on a server to find out what it does.
+- **To try on a real server:** the six options added after 1.4.0 (M7), above all whether
+  `AutoRestartIntervalSeconds` starts the server again (the wiki says it only shuts down).
 - **To verify:** that ASA reads the admin whitelist from `AllowedCheaterAccountIDs.txt` (see the facts below), and
   that `saveworld` on a large world answers only once the save is done.
 - **Translations:** new and changed texts are English only, and some translations still say Steam ID (M8).
@@ -447,7 +447,7 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
   - Game.ini: photo mode (2), tribe tower bonus, Valguero memorial names (Rules); `bAllowSpeedLeveling` (Dinos);
     Tek wireless crafting (5), generator limits (2, nullable) (Structures).
   - Not added: vendor/debug options (`-EnableSteelShield`, `-NitradoQueryPort`, `-NoAI`, `-NoDinosExcept*`, thread
-    flags), `UseCharacterTracker` (undocumented), `CheatTeleportLocations` (list editor needed).
+    flags). `UseCharacterTracker` and `CheatTeleportLocations` were left out here too, and added after 1.4.0 (below).
 - [x] Fix: profile sync copied `ClusterDirOverride` even with cluster sync off (duplicate line outside the `if`).
 - [x] Profile sync and section resets include the new settings; removed settings are gone from both.
 - Note: new strings are en-US only (other languages fall back to English).
@@ -511,6 +511,22 @@ The Island, Scorched Earth, The Center, Aberration, Extinction, Astraeos, Ragnar
   - Found: GameUserSettings keys with no literal in the exe: the `[Ragnarok]` section's five, `MaxTrainCars` and
     `WorldBossKingKaijuSpawnTime`; a map's blueprints may read them (the game content is compressed, so not
     searched). Not changed; see Open items.
+
+- [x] After 1.4.0: the six options the wiki lists for ASA that the manager didn't offer. All are in the exe of build
+      27616813: the GameUserSettings keys and launch options as UTF-16 literals, `CheatTeleportLocations` as a config
+      property (an array of `CheatTeleportLocation` structs, `TeleportName` and `TeleportLocation`).
+  - GameUserSettings (Administration > Server Options): `UseCharacterTracker` (default off),
+    `UpdateAllowedCheatersInterval` (default 600 seconds; available when an admin list URL is set),
+    `AutoRestartIntervalSeconds` (nullable, as its default isn't known; the tooltip passes on the wiki's warning).
+  - Launch options (same group): `-ForceDupeLog`, `-DisableDupeLogDeletes`. The second stops the first from working,
+    so Force dupe logs is greyed out and not passed while the second is ticked.
+  - Game.ini: `CheatTeleportLocations`, a list editor in its own group (`Lib\Model\CheatTeleportLocation.cs`) with add,
+    paste, delete and a mark for rows that won't be written (no name, or a double quote in it) or share a name. It
+    parses its lines itself: the shared parser splits at every comma, which breaks the nested location. Not copied by
+    profile sync, as coordinates only fit one map; reset with Administration, not with Server Options.
+  - **Test:** unit tests (written and read back under a decimal-comma culture, removed when cleared, sync, the two
+    launch options). On the test copy: typed and pasted rows, the marks, the greyed-out states, what Save writes,
+    loading after a restart, and both resets. Not yet on a real server.
 
 ### M8. Links, text and branding
 

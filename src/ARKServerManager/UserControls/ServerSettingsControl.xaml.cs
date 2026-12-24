@@ -3408,6 +3408,39 @@ namespace ServerManagerTool
         }
         #endregion
 
+        #region Cheat Teleport Locations
+        private void AddCheatTeleportLocation_Click(object sender, RoutedEventArgs e)
+        {
+            Settings.CheatTeleportLocations.Add(new CheatTeleportLocation());
+        }
+
+        private void ClearCheatTeleportLocations_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show(_globalizer.GetResourceString("ServerSettings_ClearLabel"), _globalizer.GetResourceString("ServerSettings_ClearTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            Settings.CheatTeleportLocations.Clear();
+        }
+
+        private void PasteCheatTeleportLocations_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new CustomConfigDataWindow();
+            window.Owner = Window.GetWindow(this);
+            window.Closed += Window_Closed;
+
+            if (window.ShowDialog() == true)
+                Settings.CheatTeleportLocations.AddFromText(window.ConfigData);
+        }
+
+        private void RemoveCheatTeleportLocation_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show(_globalizer.GetResourceString("ServerSettings_DeleteLabel"), _globalizer.GetResourceString("ServerSettings_DeleteTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            Settings.CheatTeleportLocations.Remove((CheatTeleportLocation)((Button)e.Source).DataContext);
+        }
+        #endregion
+
         #region Prevent Transfer Overrides
         private void AddPreventTransferOverride_Click(object sender, RoutedEventArgs e)
         {
